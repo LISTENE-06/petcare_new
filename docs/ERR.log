@@ -1,1 +1,4 @@
-2025-10-16：Index.ets 中的 Unicode 转换为中文字符，构建通过。
+锘縁ixed build errors in entry/src/main/ets/pages/Index.ets:
+ - Wrapped Refresh/Scroll layout chaining correctly (no stray layoutWeight).
+ - Added explicit void generic to the refresh delay Promise.
+Please rerun hvigor to confirm the ArkTS compilation succeeds. (Updated 2025-10-16).

@@ -133,16 +133,11 @@ struct Index {
                 .fontColor('#666666');
             }
           }
-          .padding({ left: 16, right: 16, top: this.topInset + 16, bottom: 24 })
-          .scrollBar(BarState.Off)
-          .clip(false))
-        .clip(false);
-        .scrollBar(BarState.Off)
-        .clip(false);
+          .padding({ left: 16, right: 16, top: this.topInset + 16, bottom: 24 });
         }
-        .layoutWeight(1)
         .scrollBar(BarState.Off)
-        .clip(false);
+        .clip(false)
+        .layoutWeight(1);
       } else {
         Refresh({
           refreshing: this.isRefreshing,
@@ -163,11 +158,7 @@ struct Index {
                   .fontColor('#666666');
               }
             }
-            .padding({ left: 16, right: 16, top: this.topInset + 16, bottom: 24 })
-          .scrollBar(BarState.Off)
-          .clip(false);)
-          .scrollBar(BarState.Off)
-          .clip(false);
+            .padding({ left: 16, right: 16, top: this.topInset + 16, bottom: 24 });
           }
           .scrollBar(BarState.Off)
           .clip(false);
@@ -1448,7 +1439,7 @@ struct Index {
     this.isRefreshing = true;
     try {
       await this.loadAllData();
-      await new Promise((resolve) => setTimeout(resolve, 300));
+      await new Promise<void>((resolve) => setTimeout(resolve, 300));
     } finally {
       this.isRefreshing = false;
     }
