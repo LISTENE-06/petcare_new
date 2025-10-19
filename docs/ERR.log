@@ -1,4 +1,26 @@
-﻿Fixed build errors in entry/src/main/ets/pages/Index.ets:
- - Wrapped Refresh/Scroll layout chaining correctly (no stray layoutWeight).
- - Added explicit void generic to the refresh delay Promise.
-Please rerun hvigor to confirm the ArkTS compilation succeeds. (Updated 2025-10-16).
+﻿> hvigor ERROR: Failed :entry:default@CompileArkTS... 
+> hvigor WARN: 
+1 WARN: ArkTS:WARN: For details about ArkTS syntax errors, see FAQs
+2 WARN: ArkTS:WARN File: D:/Project/PetCare/entry/src/main/ets/entryability/EntryAbility.ets:10:5
+ Function may throw exceptions. Special handling is required.
+
+3 WARN: ArkTS:WARN File: D:/Project/PetCare/entry/src/main/ets/entryability/EntryAbility.ets:31:5
+ Function may throw exceptions. Special handling is required.
+
+4 WARN: ArkTS:WARN File: D:/Project/PetCare/entry/src/main/ets/common/api/ApiClient.ets:491:28
+ Function may throw exceptions. Special handling is required.
+
+> hvigor ERROR: ArkTS Compiler Error
+1 ERROR: 10605038 ArkTS Compiler Error
+Error Message: Object literal must correspond to some explicitly declared class or interface (arkts-no-untyped-obj-literals) At File: D:/Project/PetCare/entry/src/main/ets/common/api/ApiClient.ets:192:21
+
+
+COMPILE RESULT:FAIL {ERROR:2 WARN:4}
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+
+> hvigor ERROR: BUILD FAILED in 3 s 630 ms 
+
+Process finished with exit code -1

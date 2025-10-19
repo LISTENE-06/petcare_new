@@ -1457,14 +1457,18 @@ struct Index {
 
     try {
       // 并行加载基础数据
-      const [devices, plans, alerts, pets, preferences] = await Promise.all([
+      const results = await Promise.all([
         this.api.fetchDevices(),
         this.api.fetchFeedingPlans(),
         this.api.fetchAlerts(),
         this.api.fetchPets(),
         this.api.fetchNotificationPreferences()
       ]);
-//Code
+      const devices: DeviceSummary[] = results[0] as DeviceSummary[];
+      const plans: FeedingPlanSummary[] = results[1] as FeedingPlanSummary[];
+      const alerts: AlertItem[] = results[2] as AlertItem[];
+      const pets: PetProfile[] = results[3] as PetProfile[];
+      const preferences: NotificationPreference[] = results[4] as NotificationPreference[];
       this.devices = devices;
       this.plans = plans;
       this.alerts = alerts;
