@@ -69,6 +69,8 @@ struct Index {
   @State private tokens?: TokenPair = undefined;
 
   @State private isLoading: boolean = false;
+  @State private feedingDeviceId: number = -1; // 正在投喂的设备ID
+  @State private simulatingPlanId: number = -1; // 正在模拟的计划ID
 
   @State private statusMessage: string = '';
 
@@ -510,11 +512,12 @@ struct Index {
           .fontSize(12);
       }
 
-      Button('立即投喂 20g')
+      Button(this.feedingDeviceId === device.id ? '投喂中...' : '立即投喂 20g')
         .backgroundColor('#4F6EF7')
         .fontColor('#FFFFFF')
         .borderRadius(24)
         .padding({ left: 20, right: 20 })
+        .enabled(this.feedingDeviceId !== device.id)
         .onClick(async () => await this.feedDevice(device.id));
     }
     .padding({ top: 22, bottom: 22, left: 22, right: 22 })
@@ -748,11 +751,12 @@ struct Index {
       if (this.hasPlanSlots(plan.slots)) {
         this.PlanSlotListView(this.normalizeSlots(plan.slots));
       }
-      Button('模拟未来 24 小时')
+      Button(this.simulatingPlanId === plan.id ? '模拟中...' : '模拟未来 24 小时')
         .backgroundColor('#4F6EF7')
         .fontColor('#FFFFFF')
         .borderRadius(22)
         .padding({ left: 18, right: 18 })
+        .enabled(this.simulatingPlanId !== plan.id)
         .onClick(async () => await this.simulatePlan(plan.id));
       this.PlanTaskList(plan.id);
     }
@@ -1391,43 +1395,40 @@ struct Index {
   }
 
   private async handleLogin(): Promise<void> {
-
     if (this.username.length === 0 || this.password.length === 0) {
-
       this.statusMessage = '请先填写账号和密码';
-
-
+      return;
     }
 
     this.api.setBaseUrl(this.apiBaseUrl);
-
     this.isLoading = true;
-
     this.statusMessage = '';
 
     try {
-
       const tokenResult = await this.api.login(this.username, this.password);
-
       this.tokens = tokenResult;
       await this.persistBaseUrl();
       await this.persistSession(tokenResult);
       await this.loadAllData();
-
       this.statusMessage = '登录成功';
-
     } catch (error) {
-
       this.tokens = undefined;
-
-      this.statusMessage = '登录失败：' + String(error);
-
+      let errorMessage = '登录失败';
+      if (error instanceof Error) {
+        if (error.message.includes('HTTP 401')) {
+          errorMessage = '用户名或密码错误';
+        } else if (error.message.includes('HTTP 404')) {
+          errorMessage = '服务器地址不正确';
+        } else if (error.message.includes('HTTP')) {
+          errorMessage = '服务器错误，请稍后重试';
+        } else {
+          errorMessage = '网络连接失败，请检查网络设置';
+        }
+      }
+      this.statusMessage = errorMessage;
     } finally {
-
       this.isLoading = false;
-
     }
-
   }
 
 
@@ -1446,58 +1447,60 @@ struct Index {
   }
 
   private async loadAllData(): Promise<void> {
-
     if (!this.tokens) {
-
-
+      return;
     }
 
     this.isLoading = true;
-
     this.tasksByPlan = [];
-
     this.medicalRecords = [];
 
     try {
+      // 并行加载基础数据
+      const [devices, plans, alerts, pets, preferences] = await Promise.all([
+        this.api.fetchDevices(),
+        this.api.fetchFeedingPlans(),
+        this.api.fetchAlerts(),
+        this.api.fetchPets(),
+        this.api.fetchNotificationPreferences()
+      ]);
+//Code
+      this.devices = devices;
+      this.plans = plans;
+      this.alerts = alerts;
+      this.pets = pets;
+      this.preferences = preferences;
 
-      this.devices = await this.api.fetchDevices();
-
-      this.plans = await this.api.fetchFeedingPlans();
-
+      // 加载计划任务
       await this.loadTasksForPlans(this.plans);
 
-      this.alerts = await this.api.fetchAlerts();
-
-      this.pets = await this.api.fetchPets();
-
-      this.preferences = await this.api.fetchNotificationPreferences();
-
+      // 加载宠物相关数据
       if (this.pets.length > 0) {
-
         this.selectedPetId = this.pets[0].id;
-
         await this.loadMetricsForPet(this.selectedPetId);
-
       } else {
-
         this.selectedPetId = -1;
-
         this.clearMetrics();
-
         this.medicalRecords = [];
-
       }
 
-  } catch (error) {
-
-      this.statusMessage = '加载数据失败：' + String(error);
-
+      this.statusMessage = '';
+    } catch (error) {
+      let errorMessage = '加载数据失败';
+      if (error instanceof Error) {
+        if (error.message.includes('HTTP 401')) {
+          errorMessage = '登录已过期，请重新登录';
+          this.tokens = undefined;
+        } else if (error.message.includes('HTTP')) {
+          errorMessage = '服务器错误，请稍后重试';
+        } else {
+          errorMessage = '网络连接失败，请检查网络设置';
+        }
+      }
+      this.statusMessage = errorMessage;
     } finally {
-
       this.isLoading = false;
-
     }
-
   }
 
 
@@ -1527,37 +1530,55 @@ struct Index {
 
 
   private async feedDevice(deviceId: number): Promise<void> {
-
+    this.feedingDeviceId = deviceId;
     try {
-
       await this.api.sendFeedCommand(deviceId, 20);
-
       this.statusMessage = '已发送投喂指令';
-
-  } catch (error) {
-
-      this.statusMessage = '投喂失败：' + String(error);
-
+    } catch (error) {
+      let errorMessage = '投喂失败';
+      if (error instanceof Error) {
+        if (error.message.includes('HTTP 401')) {
+          errorMessage = '登录已过期，请重新登录';
+          this.tokens = undefined;
+        } else if (error.message.includes('HTTP 404')) {
+          errorMessage = '设备不存在或离线';
+        } else if (error.message.includes('HTTP')) {
+          errorMessage = '服务器错误，请稍后重试';
+        } else {
+          errorMessage = '网络连接失败';
+        }
+      }
+      this.statusMessage = errorMessage;
+    } finally {
+      this.feedingDeviceId = -1;
     }
-
   }
 
 
 
   private async simulatePlan(planId: number): Promise<void> {
-
+    this.simulatingPlanId = planId;
     try {
-
       this.simulatedSlots = await this.api.simulatePlan(planId);
-
       this.statusMessage = '模拟完成';
-
-  } catch (error) {
-
-      this.statusMessage = '模拟失败：' + String(error);
-
+    } catch (error) {
+      let errorMessage = '模拟失败';
+      if (error instanceof Error) {
+        if (error.message.includes('HTTP 401')) {
+          errorMessage = '登录已过期，请重新登录';
+          this.tokens = undefined;
+        } else if (error.message.includes('HTTP 404')) {
+          errorMessage = '计划不存在';
+        } else if (error.message.includes('HTTP')) {
+          errorMessage = '服务器错误，请稍后重试';
+        } else {
+          errorMessage = '网络连接失败';
+        }
+      }
+      this.statusMessage = errorMessage;
+    } finally {
+      this.simulatingPlanId = -1;
     }
-
   }
 
   private async loadTasksForPlans(plans: FeedingPlanSummary[]): Promise<void> {
@@ -1687,65 +1708,87 @@ struct Index {
   }
 
   private async persistSession(tokens: TokenPair): Promise<void> {
-    const store = await this.getPreferenceStore();
-    if (!store) {
-      return;
+    try {
+      const store = await this.getPreferenceStore();
+      if (!store) {
+        return;
+      }
+      await store.put(PREF_KEY_ACCESS, tokens.accessToken);
+      await store.put(PREF_KEY_REFRESH, tokens.refreshToken);
+      await store.put(PREF_KEY_EXPIRES, tokens.expiresIn);
+      await store.put(PREF_KEY_USERNAME, this.username);
+      await store.flush();
+    } catch (error) {
+      console.error('保存会话失败:', error);
+      // 不显示错误消息，因为这不影响核心功能
     }
-    await store.put(PREF_KEY_ACCESS, tokens.accessToken);
-    await store.put(PREF_KEY_REFRESH, tokens.refreshToken);
-    await store.put(PREF_KEY_EXPIRES, tokens.expiresIn);
-    await store.put(PREF_KEY_USERNAME, this.username);
-    await store.flush();
   }
 
   private async persistBaseUrl(): Promise<void> {
-    const store = await this.getPreferenceStore();
-    if (!store) {
-      return;
+    try {
+      const store = await this.getPreferenceStore();
+      if (!store) {
+        return;
+      }
+      await store.put(PREF_KEY_BASE_URL, this.apiBaseUrl);
+      await store.flush();
+    } catch (error) {
+      console.error('保存API地址失败:', error);
+      // 不显示错误消息，因为这不影响核心功能
     }
-    await store.put(PREF_KEY_BASE_URL, this.apiBaseUrl);
-    await store.flush();
   }
 
   private async clearSessionStorage(): Promise<void> {
-    const store = await this.getPreferenceStore();
-    if (!store) {
-      return;
+    try {
+      const store = await this.getPreferenceStore();
+      if (!store) {
+        return;
+      }
+      await store.delete(PREF_KEY_ACCESS);
+      await store.delete(PREF_KEY_REFRESH);
+      await store.delete(PREF_KEY_EXPIRES);
+      await store.flush();
+    } catch (error) {
+      console.error('清除会话存储失败:', error);
+      // 不显示错误消息，因为这不影响核心功能
     }
-    await store.delete(PREF_KEY_ACCESS);
-    await store.delete(PREF_KEY_REFRESH);
-    await store.delete(PREF_KEY_EXPIRES);
-    await store.flush();
   }
 
   private async restoreSession(): Promise<void> {
-    const store = await this.getPreferenceStore();
-    if (!store) {
-      return;
-    }
-    const savedBaseUrl: string = (await store.get(PREF_KEY_BASE_URL, '')) as string;
-    if (savedBaseUrl.length > 0) {
-      this.apiBaseUrl = savedBaseUrl;
-      this.api.setBaseUrl(savedBaseUrl);
-    }
-    const savedUser: string = (await store.get(PREF_KEY_USERNAME, '')) as string;
-    if (savedUser.length > 0) {
-      this.username = savedUser;
-    }
-    const accessToken: string = (await store.get(PREF_KEY_ACCESS, '')) as string;
-    const refreshToken: string = (await store.get(PREF_KEY_REFRESH, '')) as string;
-    const expiresValue: number = (await store.get(PREF_KEY_EXPIRES, 0)) as number;
-    if (accessToken.length > 0 && refreshToken.length > 0) {
-      const expiresIn: number = expiresValue > 0 ? expiresValue : 0;
-      const restored: TokenPair = {
-        accessToken,
-        refreshToken,
-        expiresIn,
-      };
-      this.tokens = restored;
-      this.api.setToken(accessToken);
-      await this.loadAllData();
-      this.statusMessage = '';
+    try {
+      const store = await this.getPreferenceStore();
+      if (!store) {
+        return;
+      }
+      const savedBaseUrl: string = (await store.get(PREF_KEY_BASE_URL, '')) as string;
+      if (savedBaseUrl.length > 0) {
+        this.apiBaseUrl = savedBaseUrl;
+        this.api.setBaseUrl(savedBaseUrl);
+      }
+      const savedUser: string = (await store.get(PREF_KEY_USERNAME, '')) as string;
+      if (savedUser.length > 0) {
+        this.username = savedUser;
+      }
+      const accessToken: string = (await store.get(PREF_KEY_ACCESS, '')) as string;
+      const refreshToken: string = (await store.get(PREF_KEY_REFRESH, '')) as string;
+      const expiresValue: number = (await store.get(PREF_KEY_EXPIRES, 0)) as number;
+      if (accessToken.length > 0 && refreshToken.length > 0) {
+        const expiresIn: number = expiresValue > 0 ? expiresValue : 0;
+        const restored: TokenPair = {
+          accessToken,
+          refreshToken,
+          expiresIn,
+        };
+        this.tokens = restored;
+        this.api.setToken(accessToken);
+        await this.loadAllData();
+        this.statusMessage = '';
+      }
+    } catch (error) {
+      console.error('恢复会话失败:', error);
+      this.statusMessage = '恢复登录状态失败，请重新登录';
+      // 清除可能损坏的数据
+      await this.clearSessionStorage();
     }
   }
 
@@ -1899,35 +1942,34 @@ struct Index {
 
 
   private async logout(): Promise<void> {
+    try {
+      // 尝试调用后端注销API
+      await this.api.logout();
+    } catch (error) {
+      // 即使后端注销失败，也要清理本地状态
+      console.warn('Backend logout failed:', error);
+    }
+
+    // 清理本地状态
     await this.clearSessionStorage();
     this.tokens = undefined;
-
     this.api.clearToken();
 
+    // 重置所有数据
     this.devices = [];
-
     this.plans = [];
-
     this.alerts = [];
-
     this.pets = [];
-
     this.preferences = [];
-
     this.tasksByPlan = [];
-
     this.medicalRecords = [];
-
     this.simulatedSlots = [];
-
     this.clearMetrics();
 
+    // 重置UI状态
     this.activeView = VIEW_DASHBOARD;
-
     this.selectedPetId = -1;
-
     this.statusMessage = '已退出登录';
-
   }
 
 

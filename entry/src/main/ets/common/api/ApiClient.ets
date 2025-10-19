@@ -188,6 +188,31 @@ export class ApiClient {
     return tokens;
   }
 
+  async refreshToken(refreshToken: string): Promise<TokenPair> {
+    const payload = { refresh_token: refreshToken };
+    const response = await this.request<ApiResponse<TokenResponseData>>(
+      httpClient.RequestMethod.POST,
+      '/auth/refresh',
+      payload,
+    );
+    const data = response.data;
+    const tokens: TokenPair = {
+      accessToken: data.access_token,
+      refreshToken: data.refresh_token,
+      expiresIn: data.expires_in,
+    };
+    this.setToken(tokens.accessToken);
+    return tokens;
+  }
+
+  async logout(): Promise<void> {
+    await this.request<ApiResponse<object>>(
+      httpClient.RequestMethod.POST,
+      '/auth/logout',
+    );
+    this.clearToken();
+  }
+
   async fetchDevices(): Promise<DeviceSummary[]> {
     const response = await this.request<ApiResponse<DeviceResponseItem[]>>(httpClient.RequestMethod.GET, '/devices/');
     const result: DeviceSummary[] = [];
@@ -358,7 +383,7 @@ export class ApiClient {
   }
 
   async fetchMedicalRecords(petId: number): Promise<MedicalRecord[]> {
-    const path = '/metrics/pets/' + petId.toString() + '/medical-records';
+    const path = '/pets/' + petId.toString() + '/medical-records';
     const response = await this.request<ApiResponse<MedicalRecordResponseItem[]>>(httpClient.RequestMethod.GET, path);
     const records: MedicalRecord[] = [];
     const list = response.data;
