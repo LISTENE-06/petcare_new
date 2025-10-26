@@ -36,7 +36,6 @@ struct Index {
           .padding({ left: 16, right: 16, top: this.topInset + 16, bottom: 24 });
         }
         .scrollBar(BarState.Off)
-        .clip(false)
         .layoutWeight(1);
       } else {
         // 主应用视图
@@ -52,7 +51,7 @@ struct Index {
           Scroll() {
             Column({ space: 16 }) {
               // 内容区域
-              ContentView({ viewModel: $viewModel })
+              ContentView({ viewModel: $viewModel, appState: $appState })
 
               // 状态消息
               if (this.appState.statusMessage.length > 0) {
@@ -68,13 +67,12 @@ struct Index {
             .padding({ left: 16, right: 16, top: 16, bottom: 24 + 60 });
           }
           .scrollBar(BarState.Off)
-          .clip(false);
         }
         .onRefreshing(() => this.viewModel.handleRefresh())
         .layoutWeight(1);
 
         // 固定底部导航
-        NavigationView({ viewModel: $viewModel })
+        NavigationView({ viewModel: $viewModel, appState: $appState })
       }
     }
     .width('100%')

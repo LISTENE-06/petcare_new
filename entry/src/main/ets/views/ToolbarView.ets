@@ -1,5 +1,5 @@
 import { MainViewModel } from '../viewmodels/MainViewModel';
-import { VIEW_CONSTANTS } from '../models/AppState';
+import { VIEW_CONSTANTS, AppState } from '../models/AppState';
 
 /**
  * 工具栏视图组件
@@ -66,6 +66,7 @@ export struct ToolbarView {
 @Component
 export struct NavigationView {
   @Link viewModel: MainViewModel;
+  @Link appState: AppState;
 
   build() {
     Row() {
@@ -154,6 +155,6 @@ export struct NavigationView {
    * 检查是否为当前活动视图
    */
   private isActiveView(viewId: number): boolean {
-    return this.viewModel.appState.activeView === viewId;
+    return this.appState.activeView === viewId;
   }
 }

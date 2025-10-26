@@ -1,5 +1,5 @@
 import { MainViewModel } from '../viewmodels/MainViewModel';
-import { VIEW_CONSTANTS } from '../models/AppState';
+import { VIEW_CONSTANTS, AppState } from '../models/AppState';
 import { DashboardView } from './DashboardView';
 import { FeedingView } from './FeedingView';
 import { HealthView } from './HealthView';
@@ -13,13 +13,14 @@ import { SettingsView } from './SettingsView';
 @Component
 export struct ContentView {
   @Link viewModel: MainViewModel;
+  @Link appState: AppState;
 
   build() {
     Column() {
       // 状态消息
-      if (this.viewModel.appState.statusMessage) {
+      if (this.appState.statusMessage) {
         Row() {
-          Text(this.viewModel.appState.statusMessage)
+          Text(this.appState.statusMessage)
             .fontSize(14)
             .fontColor(this.getStatusColor())
             .maxLines(2)
@@ -43,17 +44,17 @@ export struct ContentView {
 
   @Builder
   renderCurrentView() {
-    if (this.viewModel.appState.activeView === VIEW_CONSTANTS.DASHBOARD) {
+    if (this.appState.activeView === VIEW_CONSTANTS.DASHBOARD) {
       DashboardView({ viewModel: $viewModel })
-    } else if (this.viewModel.appState.activeView === VIEW_CONSTANTS.FEEDING) {
+    } else if (this.appState.activeView === VIEW_CONSTANTS.FEEDING) {
       FeedingView({ viewModel: $viewModel })
-    } else if (this.viewModel.appState.activeView === VIEW_CONSTANTS.HEALTH) {
+    } else if (this.appState.activeView === VIEW_CONSTANTS.HEALTH) {
       HealthView({ viewModel: $viewModel })
-    } else if (this.viewModel.appState.activeView === VIEW_CONSTANTS.PETS) {
+    } else if (this.appState.activeView === VIEW_CONSTANTS.PETS) {
       PetView({ viewModel: $viewModel })
-    } else if (this.viewModel.appState.activeView === VIEW_CONSTANTS.NOTIFICATIONS) {
+    } else if (this.appState.activeView === VIEW_CONSTANTS.NOTIFICATIONS) {
       NotificationView({ viewModel: $viewModel })
-    } else if (this.viewModel.appState.activeView === VIEW_CONSTANTS.SETTINGS) {
+    } else if (this.appState.activeView === VIEW_CONSTANTS.SETTINGS) {
       SettingsView({ viewModel: $viewModel })
     } else {
       DashboardView({ viewModel: $viewModel })
@@ -64,7 +65,7 @@ export struct ContentView {
    * 获取状态消息颜色
    */
   private getStatusColor(): string {
-    const message = this.viewModel.appState.statusMessage;
+    const message = this.appState.statusMessage;
     if (message.includes('成功') || message.includes('完成') || message.includes('已更新')) {
       return '#34C759';
     } else if (message.includes('失败') || message.includes('错误')) {
@@ -80,7 +81,7 @@ export struct ContentView {
    * 获取状态消息背景颜色
    */
   private getStatusBackgroundColor(): string {
-    const message = this.viewModel.appState.statusMessage;
+    const message = this.appState.statusMessage;
     if (message.includes('成功') || message.includes('完成') || message.includes('已更新')) {
       return '#E8F5E8';
     } else if (message.includes('失败') || message.includes('错误')) {
