@@ -8,31 +8,27 @@ export struct SettingsView {
   @Link viewModel: MainViewModel;
 
   build() {
-    Scroll() {
-      Column({ space: 16 }) {
-        Text('设置')
-          .fontSize(24)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#333333')
-          .alignSelf(ItemAlign.Start)
+    Column({ space: 16 }) {
+      Text('设置')
+        .fontSize(24)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#333333')
+        .alignSelf(ItemAlign.Start)
 
-        // 账户设置
-        this.AccountSection()
+      // 账户设置
+      this.AccountSection()
 
-        // 应用设置
-        this.AppSettingsSection()
+      // 应用设置
+      this.AppSettingsSection()
 
-        // 设备设置
-        this.DeviceSettingsSection()
+      // 设备设置
+      this.DeviceSettingsSection()
 
-        // 关于
-        this.AboutSection()
-      }
-      .width('100%')
-      .padding(16)
+      // 关于
+      this.AboutSection()
     }
     .width('100%')
-    .height('100%')
+    .padding(16)
     .backgroundColor('#F5F5F5')
   }
 
@@ -46,8 +42,8 @@ export struct SettingsView {
         .alignSelf(ItemAlign.Start)
 
       Column({ space: 0 }) {
-        this.SettingItem('用户信息', this.viewModel.appState.username || '未登录', () => {})
-        this.SettingItem('服务器地址', this.viewModel.appState.apiBaseUrl, () => {})
+        this.SettingItem('用户信息', this.viewModel.appState?.username ?? '未登录', () => {})
+        this.SettingItem('服务器地址', this.viewModel.appState?.apiBaseUrl ?? '', () => {})
         this.SettingItem('修改密码', '', () => {})
         this.SettingItem('退出登录', '', () => {
           this.viewModel.logout()
@@ -90,8 +86,8 @@ export struct SettingsView {
         .alignSelf(ItemAlign.Start)
 
       Column({ space: 0 }) {
-        this.SettingItem('设备管理', `${this.viewModel.appState.devices.length} 台设备`, () => {})
-        this.SettingItem('喂食计划', `${this.viewModel.appState.plans.length} 个计划`, () => {})
+        this.SettingItem('设备管理', `${this.viewModel.appState?.devices?.length ?? 0} 台设备`, () => {})
+        this.SettingItem('喂食计划', `${this.viewModel.appState?.plans?.length ?? 0} 个计划`, () => {})
         this.SettingItem('设备校准', '', () => {})
         this.SettingItem('固件更新', '检查更新', () => {})
       }

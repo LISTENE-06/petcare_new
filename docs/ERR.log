@@ -1,100 +1,319 @@
-﻿10-26 21:24:35.687   19481-19481   C02805/InputKeyFlow             com.seimo...lication  I     [][OnPointerEvent:210] ac: down: 4158
-10-26 21:24:35.687   19481-19481   C02805/InputKeyFlow             com.seimo...lication  I     [P:D:4158][OnPointerEvent:646] id:4158 recv
-10-26 21:24:35.687   19481-19481   C04213/InputKeyFlow             com.seimo...lication  I     [] HandleInputEvent(88): eid:54,InputId:4158,wid:54,ac:2
-10-26 21:24:35.688   19481-19481   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] InputTracking id:4158, fingerId:0, type=0, inject=0, isPrivacyMode=0
-10-26 21:24:35.688   19481-19481   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] InputTracking id:4158, touch test hitted node info: fingerId: 0{ tag: Scroll, depth: 7 };{ tag: Button, depth: 11 };
-10-26 21:24:35.688   19481-19481   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] InputTracking id:4158, touch test hitted recognizer type info: recognizer type ClickRecognizer node info: { tag: Scroll }; { tag: Button };recognizer type PanRecognizer node info: { tag: Scroll };
-10-26 21:24:35.688   19481-19481   C03945/AceStateStyle            com.seimo...lication  I     [(100000:100000:scope)] Handle TouchDown event node: Button
-10-26 21:24:35.688   19481-19481   C03919/AceInputTracking         com.seimo...lication  I     [(100000:100000:scope)] Consumed new event id=4158 in ace_container, lastEventInfo: id:4130
-10-26 21:24:35.688   19481-19481   C04213/InputKeyFlow             com.seimo...lication  I     [] ConsumePointerEventInner(1049): InputId:4158,wid:54,pointId:0,srcType:2,rect:[0,0,1260,2720],notify:1
-10-26 21:24:35.689   19481-24741   C01719/ffrt                     com.seimo...lication  W     67:FFRTQosApplyForOther:249 tid 24741, Interrupted system call, ret:-1, eno:4
-10-26 21:24:35.719   19481-24744   C01719/ffrt                     com.seimo...lication  W     68:FFRTQosApplyForOther:249 tid 24744, Interrupted system call, ret:-1, eno:4
-10-26 21:24:35.750   19481-24745   C01719/ffrt                     com.seimo...lication  W     69:FFRTQosApplyForOther:249 tid 24745, Interrupted system call, ret:-1, eno:4
-10-26 21:24:35.779   19481-19481   C02805/InputKeyFlow             com.seimo...lication  I     [][OnPointerEvent:210] ac: up: 4159
-10-26 21:24:35.779   19481-19481   C02805/InputKeyFlow             com.seimo...lication  I     [P:U:4159][OnPointerEvent:646] id:4159 recv
-10-26 21:24:35.779   19481-19481   C04213/InputKeyFlow             com.seimo...lication  I     [] HandleInputEvent(88): eid:55,InputId:4159,wid:54,ac:4
-10-26 21:24:35.779   19481-19481   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] InputTracking id:4159, fingerId:0, type=1, inject=0, isPrivacyMode=0
-10-26 21:24:35.779   19481-19481   C03945/AceStateStyle            com.seimo...lication  I     [(100000:100000:scope)] Handle TouchUp or Cancel event node: Button
-10-26 21:24:35.780   19481-19481   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-26 21:24:35.780   19481-19481   C0390b/AceScrollable            com.seimo...lication  I     [(100000:100000:scope)] Scrollable GestureJudge:0, 0
-10-26 21:24:35.780   19481-19481   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click gesture judge reject
-10-26 21:24:35.780   19481-19481   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-26 21:24:35.780   19481-19481   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] Click accepted, tag: Button
-10-26 21:24:35.783   19481-19481   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] id: 0, log: {types: Click, tag: Scroll, prcd: Down, state: READY, extraInfo: ETF: 0 CFP: 0, prcd: Up, state: FAIL, extraInfo: ETF: 0 CFP: 0}{types: Click, tag: Button, prcd: Down, state: READY, extraInfo: ETF: 0 CFP: 0, prcd: Up, state: SUCCEED, extraInfo: ETF: 0 CFP: 0}{types: Pan, tag: Scroll, prcd: Down, state: DETECTING, prcd: Up, state: FAIL, extraInfo: currentFingers: 1 fingers: 1}
-10-26 21:24:35.783   19481-19481   C03919/AceInputTracking         com.seimo...lication  I     [(100000:100000:scope)] Consumed new event id=4159 in ace_container, lastEventInfo: id:4130
-10-26 21:24:35.783   19481-19481   C04213/InputKeyFlow             com.seimo...lication  I     [] ConsumePointerEventInner(1049): InputId:4159,wid:54,pointId:0,srcType:2,rect:[0,0,1260,2720],notify:1
-10-26 21:24:35.794   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: INIT => CONNECT handle 6600
-10-26 21:24:35.794   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECT => CONNECTING handle 6600
-10-26 21:24:35.795   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:1906] SetOptionToSocket userTimeout = 10000
-10-26 21:24:35.796   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECTING => PROTOCONNECT handle 6600
-10-26 21:24:35.796   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PROTOCONNECT => DO handle 6600
-10-26 21:24:35.796   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DO => DID handle 6600
-10-26 21:24:35.796   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DID => PERFORMING handle 6600
-10-26 21:24:35.841   19481-22558   C01406/OHOS::RS                 com.seimo...lication  I     Post messageId:30, cmdCount:1, instanceId:100000
-10-26 21:24:35.841   19481-19481   C01406/OHOS::RS                 com.seimo...lication  I     Process messageId:30, cmdCount:1, instanceId:100000
-10-26 21:24:35.856   19481-19481   C01406/OHOS::RS                 com.seimo...lication  E     FlushImplicitTransaction return, [renderServiceClient_:1, transactionData empty:1]
-10-26 21:24:35.917   19481-22558   C01406/OHOS::RS                 com.seimo...lication  I     Post messageId:31, cmdCount:1, instanceId:100000
-10-26 21:24:35.918   19481-19481   C01406/OHOS::RS                 com.seimo...lication  I     Process messageId:31, cmdCount:1, instanceId:100000
-10-26 21:24:36.143   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PERFORMING => DONE handle 6600
-10-26 21:24:36.143   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DONE => COMPLETED handle 6600
-10-26 21:24:36.143   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: COMPLETED => MSGSENT handle 6600
-10-26 21:24:36.143   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:450] taskid=-2147483613, size:58, dns:0.126, connect:1.659, tls:0.000, firstSend:0.240, firstRecv:347.229, total:349.361, redirect:0.000, errCode:0, RespCode:200, httpVer:2, method:POST, osErr:0, saddr:10.0.*.**, sport:48948, daddr:192.168.*.***, dport:8000
-10-26 21:24:36.144   19481-22631   C01653/NativePreferences        com.seimo...lication  I     SaveXmlFile: save xml file:/***/el2/***/petc***refs, process is 0.
-10-26 21:24:36.151   19481-24750   C01653/NativePreferences        com.seimo...lication  I     operator(): The refr***oken is changed, the observer needs to be triggered.
-10-26 21:24:36.151   19481-24750   C01653/NativePreferences        com.seimo...lication  I     operator(): The acce***oken is changed, the observer needs to be triggered.
-10-26 21:24:36.180   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: INIT => CONNECT handle 6c40
-10-26 21:24:36.180   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECT => CONNECTING handle 6c40
-10-26 21:24:36.180   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECTING => PROTOCONNECT handle 6c40
-10-26 21:24:36.180   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PROTOCONNECT => DO handle 6c40
-10-26 21:24:36.180   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DO => DID handle 6c40
-10-26 21:24:36.180   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DID => PERFORMING handle 6c40
-10-26 21:24:36.201   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: INIT => CONNECT handle 9f60
-10-26 21:24:36.201   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECT => CONNECTING handle 9f60
-10-26 21:24:36.201   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:1906] SetOptionToSocket userTimeout = 10000
-10-26 21:24:36.202   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: INIT => CONNECT handle d280
-10-26 21:24:36.202   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECT => CONNECTING handle d280
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:1906] SetOptionToSocket userTimeout = 10000
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PERFORMING => DONE handle 6c40
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DONE => COMPLETED handle 6c40
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: COMPLETED => MSGSENT handle 6c40
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:450] taskid=-2147483612, size:314, dns:0.027, connect:0.000, tls:0.000, firstSend:0.067, firstRecv:22.599, total:22.777, redirect:0.000, errCode:0, RespCode:200, httpVer:2, method:GET, osErr:0, saddr:10.0.*.**, sport:48948, daddr:192.168.*.***, dport:8000
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECTING => PROTOCONNECT handle 9f60
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PROTOCONNECT => DO handle 9f60
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DO => DID handle 9f60
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DID => PERFORMING handle 9f60
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECTING => PROTOCONNECT handle d280
-10-26 21:24:36.203   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PROTOCONNECT => DO handle d280
-10-26 21:24:36.204   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DO => DID handle d280
-10-26 21:24:36.204   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DID => PERFORMING handle d280
-10-26 21:24:36.210   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: INIT => CONNECT handle 05a0
-10-26 21:24:36.210   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECT => CONNECTING handle 05a0
-10-26 21:24:36.210   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECTING => PROTOCONNECT handle 05a0
-10-26 21:24:36.210   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PROTOCONNECT => DO handle 05a0
-10-26 21:24:36.210   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DO => DID handle 05a0
-10-26 21:24:36.210   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DID => PERFORMING handle 05a0
-10-26 21:24:36.210   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: INIT => CONNECT handle 65f0
-10-26 21:24:36.211   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECT => CONNECTING handle 65f0
-10-26 21:24:36.211   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:1906] SetOptionToSocket userTimeout = 10000
-10-26 21:24:36.212   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: CONNECTING => PROTOCONNECT handle 65f0
-10-26 21:24:36.212   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PROTOCONNECT => DO handle 65f0
-10-26 21:24:36.212   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DO => DID handle 65f0
-10-26 21:24:36.212   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DID => PERFORMING handle 65f0
-10-26 21:24:36.212   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PERFORMING => DONE handle 9f60
-10-26 21:24:36.212   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DONE => COMPLETED handle 9f60
-10-26 21:24:36.212   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: COMPLETED => MSGSENT handle 9f60
-10-26 21:24:36.212   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:450] taskid=-2147483611, size:799, dns:0.028, connect:1.872, tls:0.000, firstSend:0.299, firstRecv:8.383, total:10.663, redirect:0.000, errCode:0, RespCode:200, httpVer:2, method:GET, osErr:0, saddr:10.0.*.**, sport:48954, daddr:192.168.*.***, dport:8000
-10-26 21:24:36.219   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PERFORMING => DONE handle d280
-10-26 21:24:36.219   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DONE => COMPLETED handle d280
-10-26 21:24:36.219   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: COMPLETED => MSGSENT handle d280
-10-26 21:24:36.219   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:450] taskid=-2147483610, size:535, dns:0.027, connect:1.042, tls:0.000, firstSend:0.245, firstRecv:15.033, total:17.478, redirect:0.000, errCode:0, RespCode:200, httpVer:2, method:GET, osErr:0, saddr:10.0.*.**, sport:48958, daddr:192.168.*.***, dport:8000
-10-26 21:24:36.223   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PERFORMING => DONE handle 05a0
-10-26 21:24:36.223   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DONE => COMPLETED handle 05a0
-10-26 21:24:36.223   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: COMPLETED => MSGSENT handle 05a0
-10-26 21:24:36.223   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:450] taskid=-2147483609, size:634, dns:0.032, connect:0.000, tls:0.000, firstSend:0.073, firstRecv:12.193, total:12.431, redirect:0.000, errCode:0, RespCode:200, httpVer:2, method:GET, osErr:0, saddr:10.0.*.**, sport:48948, daddr:192.168.*.***, dport:8000
-10-26 21:24:36.232   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: PERFORMING => DONE handle 65f0
-10-26 21:24:36.232   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: DONE => COMPLETED handle 65f0
-10-26 21:24:36.232   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:298] CURL_TRACE: type = 7, data = STATE: COMPLETED => MSGSENT handle 65f0
-10-26 21:24:36.232   19481-22636   C015b0/NETSTACK                 com.seimo...lication  I     [http_exec.cpp:450] taskid=-2147483608, size:424, dns:0.027, connect:1.036, tls:0.000, firstSend:0.102, firstRecv:19.853, total:21.481, redirect:0.000, errCode:0, RespCode:200, httpVer:2, method:GET, osErr:0, saddr:10.0.*.**, sport:48960, daddr:192.168.*.***, dport:8000
-10-26 21:24:40.789   19481-24741   C01719/ffrt                     com.seimo...lication  I     70:~CPUWorker:84 to exit, qos[4]
-10-26 21:24:40.974   19481-24745   C01719/ffrt                     com.seimo...lication  I     71:~CPUWorker:84 to exit, qos[3]
-10-26 21:24:41.518   19481-24744   C01719/ffrt                     com.seimo...lication  I     72:~CPUWorker:84 to exit, qos[3]
+﻿> hvigor ERROR: Failed :entry:default@CompileArkTS... 
+> hvigor ERROR: ArkTS Compiler Error
+1 WARN: ArkTS:WARN: For details about ArkTS syntax errors, see FAQs
+2 WARN: ArkTS:WARN File: D:/OHOS/PetCare/entry/src/main/ets/viewmodels/MainViewModel.ets:345:9
+ 'getContext' has been deprecated.
+
+1 ERROR: 10605008 ArkTS Compiler Error
+Error Message: Use explicit types instead of "any", "unknown" (arkts-no-any-unknown) At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:35:3
+
+
+2 ERROR: 10605008 ArkTS Compiler Error
+Error Message: Use explicit types instead of "any", "unknown" (arkts-no-any-unknown) At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:58:3
+
+
+3 ERROR: 10605008 ArkTS Compiler Error
+Error Message: Use explicit types instead of "any", "unknown" (arkts-no-any-unknown) At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:79:3
+
+
+4 ERROR: 10605008 ArkTS Compiler Error
+Error Message: Use explicit types instead of "any", "unknown" (arkts-no-any-unknown) At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:100:3
+
+
+5 ERROR: 10605008 ArkTS Compiler Error
+Error Message: Use explicit types instead of "any", "unknown" (arkts-no-any-unknown) At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:121:3
+
+
+6 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unexpected keyword or identifier. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:36:3
+
+
+7 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:37:27
+
+
+8 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:44:28
+
+
+9 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:52:7
+
+
+10 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:55:5
+
+
+11 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unexpected keyword or identifier. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:59:3
+
+
+12 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:60:27
+
+
+13 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:67:28
+
+
+14 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:73:7
+
+
+15 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:76:5
+
+
+16 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unexpected keyword or identifier. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:80:3
+
+
+17 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:81:27
+
+
+18 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:88:28
+
+
+19 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:94:7
+
+
+20 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:97:5
+
+
+21 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unexpected keyword or identifier. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:101:3
+
+
+22 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:102:27
+
+
+23 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:109:28
+
+
+24 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:115:7
+
+
+25 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:118:5
+
+
+26 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unexpected keyword or identifier. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:122:3
+
+
+27 ERROR: 10505001 ArkTS Compiler Error
+Error Message: ';' expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:123:24
+
+
+28 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Declaration or statement expected. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:139:5
+
+
+29 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unable to resolve signature of property decorator when called as an expression. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:35:3
+
+
+30 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Decorator function return type is 'void | TypedPropertyDescriptor<unknown>' but is expected to be 'void' or 'any'.
+  Type 'TypedPropertyDescriptor<unknown>' is not assignable to type 'void'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:35:3
+
+
+31 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Column' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:37:5
+
+
+32 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Text' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:38:7
+
+
+33 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Column' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:44:7
+
+
+34 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'backgroundColor'. Did you mean the instance member 'this.backgroundColor'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:52:8
+
+
+35 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'width'. Did you mean the instance member 'this.width'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:55:6
+
+
+36 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unable to resolve signature of property decorator when called as an expression. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:58:3
+
+
+37 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Decorator function return type is 'void | TypedPropertyDescriptor<unknown>' but is expected to be 'void' or 'any'.
+  Type 'TypedPropertyDescriptor<unknown>' is not assignable to type 'void'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:58:3
+
+
+38 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Duplicate identifier 'function'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:59:3
+
+
+39 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Column' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:60:5
+
+
+40 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Text' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:61:7
+
+
+41 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Column' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:67:7
+
+
+42 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'backgroundColor'. Did you mean the instance member 'this.backgroundColor'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:73:8
+
+
+43 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'width'. Did you mean the instance member 'this.width'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:76:6
+
+
+44 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unable to resolve signature of property decorator when called as an expression. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:79:3
+
+
+45 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Decorator function return type is 'void | TypedPropertyDescriptor<unknown>' but is expected to be 'void' or 'any'.
+  Type 'TypedPropertyDescriptor<unknown>' is not assignable to type 'void'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:79:3
+
+
+46 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Duplicate identifier 'function'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:80:3
+
+
+47 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Column' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:81:5
+
+
+48 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Text' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:82:7
+
+
+49 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Column' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:88:7
+
+
+50 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'backgroundColor'. Did you mean the instance member 'this.backgroundColor'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:94:8
+
+
+51 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'width'. Did you mean the instance member 'this.width'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:97:6
+
+
+52 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unable to resolve signature of property decorator when called as an expression. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:100:3
+
+
+53 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Decorator function return type is 'void | TypedPropertyDescriptor<unknown>' but is expected to be 'void' or 'any'.
+  Type 'TypedPropertyDescriptor<unknown>' is not assignable to type 'void'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:100:3
+
+
+54 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Duplicate identifier 'function'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:101:3
+
+
+55 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Column' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:102:5
+
+
+56 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Text' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:103:7
+
+
+57 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Column' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:109:7
+
+
+58 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'backgroundColor'. Did you mean the instance member 'this.backgroundColor'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:115:8
+
+
+59 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'width'. Did you mean the instance member 'this.width'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:118:6
+
+
+60 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Unable to resolve signature of property decorator when called as an expression. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:121:3
+
+
+61 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Decorator function return type is 'void | TypedPropertyDescriptor<unknown>' but is expected to be 'void' or 'any'.
+  Type 'TypedPropertyDescriptor<unknown>' is not assignable to type 'void'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:121:3
+
+
+62 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Duplicate identifier 'function'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:122:3
+
+
+63 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Row' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:123:5
+
+
+64 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Text' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:124:7
+
+
+65 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Text' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:130:9
+
+
+66 ERROR: 10905236 ArkTS Compiler Error
+Error Message: UI component 'Text' cannot be used in this place. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:135:7
+
+
+67 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find name 'width'. Did you mean the instance member 'this.width'? At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:139:6
+
+
+68 ERROR: 10905204 ArkTS Compiler Error
+Error Message: 'this.AccountSection()' does not meet UI component syntax. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:19:9
+
+
+69 ERROR: 10905204 ArkTS Compiler Error
+Error Message: 'this.AppSettingsSection()' does not meet UI component syntax. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:22:9
+
+
+70 ERROR: 10905204 ArkTS Compiler Error
+Error Message: 'this.DeviceSettingsSection()' does not meet UI component syntax. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:25:9
+
+
+71 ERROR: 10905204 ArkTS Compiler Error
+Error Message: 'this.AboutSection()' does not meet UI component syntax. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:28:9
+
+
+72 ERROR: 10905305 ArkTS Compiler Error
+Error Message: The property 'function' must specify a type. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:36:3
+
+
+73 ERROR: 10905305 ArkTS Compiler Error
+Error Message: The property 'function' must specify a type. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:59:3
+
+
+74 ERROR: 10905305 ArkTS Compiler Error
+Error Message: The property 'function' must specify a type. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:80:3
+
+
+75 ERROR: 10905305 ArkTS Compiler Error
+Error Message: The property 'function' must specify a type. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:101:3
+
+
+76 ERROR: 10905305 ArkTS Compiler Error
+Error Message: The property 'function' must specify a type. At File: D:/OHOS/PetCare/entry/src/main/ets/views/SettingsView.ets:122:3
+
+
+COMPILE RESULT:FAIL {ERROR:77 WARN:2}
+> hvigor ERROR: BUILD FAILED in 2 s 343 ms 
+
+Process finished with exit code -1

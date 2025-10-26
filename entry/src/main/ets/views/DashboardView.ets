@@ -10,25 +10,21 @@ export struct DashboardView {
   @Link viewModel: MainViewModel;
 
   build() {
-    Scroll() {
-      Column({ space: 16 }) {
-        // 设备状态卡片
-        this.DeviceStatusCard()
-        
-        // 计划状态卡片
-        this.PlanStatusCard()
-        
-        // 警告信息卡片
-        this.AlertsCard()
-        
-        // 快速操作卡片
-        this.QuickActionsCard()
-      }
-      .width('100%')
-      .padding(16)
+    Column({ space: 16 }) {
+      // 设备状态卡片
+      this.DeviceStatusCard()
+      
+      // 计划状态卡片
+      this.PlanStatusCard()
+      
+      // 警告信息卡片
+      this.AlertsCard()
+      
+      // 快速操作卡片
+      this.QuickActionsCard()
     }
     .width('100%')
-    .height('100%')
+    .padding(16)
     .backgroundColor('#F5F5F5')
   }
 

@@ -10,30 +10,26 @@ export struct NotificationView {
   @Link viewModel: MainViewModel;
 
   build() {
-    Scroll() {
-      Column({ space: 16 }) {
-        Text('通知中心')
-          .fontSize(24)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#333333')
-          .alignSelf(ItemAlign.Start)
+    Column({ space: 16 }) {
+      Text('通知中心')
+        .fontSize(24)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#333333')
+        .alignSelf(ItemAlign.Start)
 
-        // 警报通知
-        if (this.viewModel.appState.alerts.length > 0) {
-          this.AlertSection()
-        }
-
-        // 系统通知
-        this.SystemNotificationSection()
-
-        // 操作历史
-        this.OperationHistorySection()
+      // 警报通知
+      if (this.viewModel.appState.alerts.length > 0) {
+        this.AlertSection()
       }
-      .width('100%')
-      .padding(16)
+
+      // 系统通知
+      this.SystemNotificationSection()
+
+      // 操作历史
+      this.OperationHistorySection()
     }
     .width('100%')
-    .height('100%')
+    .padding(16)
     .backgroundColor('#F5F5F5')
   }
 

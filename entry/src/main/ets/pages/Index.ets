@@ -40,20 +40,17 @@ struct Index {
         .layoutWeight(1);
       } else {
         // 主应用视图
+        // 固定工具栏
+        Column() {
+          ToolbarView({ viewModel: $viewModel })
+        }
+        .margin({ top: this.topInset })
+
         Refresh({
           refreshing: this.appState.isRefreshing,
         }) {
           Scroll() {
             Column({ space: 16 }) {
-              // 工具栏和导航
-              Column({ space: 16 }) {
-                ToolbarView({ viewModel: $viewModel })
-                NavigationView({ viewModel: $viewModel })
-              }
-              .clip(false);
-
-              Blank(24);
-
               // 内容区域
               ContentView({ viewModel: $viewModel })
 
@@ -68,13 +65,16 @@ struct Index {
                   .margin({ top: 8 });
               }
             }
-            .padding({ left: 16, right: 16, top: this.topInset + 16, bottom: 24 });
+            .padding({ left: 16, right: 16, top: 16, bottom: 24 + 60 });
           }
           .scrollBar(BarState.Off)
           .clip(false);
         }
         .onRefreshing(() => this.viewModel.handleRefresh())
         .layoutWeight(1);
+
+        // 固定底部导航
+        NavigationView({ viewModel: $viewModel })
       }
     }
     .width('100%')

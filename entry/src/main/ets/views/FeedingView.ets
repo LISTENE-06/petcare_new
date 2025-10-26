@@ -10,24 +10,20 @@ export struct FeedingView {
   @Link viewModel: MainViewModel;
 
   build() {
-    Scroll() {
-      Column({ space: 16 }) {
-        // 设备列表
-        this.DeviceListCard()
-        
-        // 计划列表
-        this.PlanListCard()
-        
-        // 模拟结果
-        if (this.viewModel.appState.simulatedSlots.length > 0) {
-          this.SimulationResultCard()
-        }
+    Column({ space: 16 }) {
+      // 设备列表
+      this.DeviceListCard()
+      
+      // 计划列表
+      this.PlanListCard()
+      
+      // 模拟结果
+      if (this.viewModel.appState.simulatedSlots.length > 0) {
+        this.SimulationResultCard()
       }
-      .width('100%')
-      .padding(16)
     }
     .width('100%')
-    .height('100%')
+    .padding(16)
     .backgroundColor('#F5F5F5')
   }
 
