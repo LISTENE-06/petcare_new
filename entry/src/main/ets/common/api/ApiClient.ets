@@ -109,6 +109,10 @@ interface LoginPayload {
   password: string;
 }
 
+interface RefreshTokenPayload {
+  refresh_token: string;
+}
+
 interface NotificationPreferencePayload {
   channel: string;
   quiet_hours?: string;
@@ -189,7 +193,7 @@ export class ApiClient {
   }
 
   async refreshToken(refreshToken: string): Promise<TokenPair> {
-    const payload = { refresh_token: refreshToken };
+    const payload: RefreshTokenPayload = { refresh_token: refreshToken };
     const response = await this.request<ApiResponse<TokenResponseData>>(
       httpClient.RequestMethod.POST,
       '/auth/refresh',
