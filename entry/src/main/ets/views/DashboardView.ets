@@ -1,0 +1,270 @@
+import { MainViewModel } from '../viewmodels/MainViewModel';
+import { UIHelpers } from '../models/UIHelpers';
+import { DeviceSummary, FeedingPlanSummary, AlertItem } from '../common/api/ApiTypes';
+
+/**
+ * 仪表盘视图组件
+ */
+@Component
+export struct DashboardView {
+  @Link viewModel: MainViewModel;
+
+  build() {
+    Scroll() {
+      Column({ space: 16 }) {
+        // 设备状态卡片
+        this.DeviceStatusCard()
+        
+        // 计划状态卡片
+        this.PlanStatusCard()
+        
+        // 警告信息卡片
+        this.AlertsCard()
+        
+        // 快速操作卡片
+        this.QuickActionsCard()
+      }
+      .width('100%')
+      .padding(16)
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#F5F5F5')
+  }
+
+  @Builder
+  DeviceStatusCard() {
+    Column({ space: 12 }) {
+      Row() {
+        Text('设备状态')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#333333')
+        
+        Blank()
+        
+        Text(`在线: ${this.viewModel.appState.getOnlineDeviceCount()}`)
+          .fontSize(14)
+          .fontColor('#34C759')
+      }
+      .width('100%')
+
+      if (this.viewModel.appState.devices.length > 0) {
+        ForEach(this.viewModel.appState.devices.slice(0, 3), (device: DeviceSummary) => {
+          Row({ space: 12 }) {
+            Circle({ width: 8, height: 8 })
+              .fill(device.status === 'online' ? '#34C759' : '#FF3B30')
+            
+            Text(device.name)
+              .fontSize(16)
+              .fontColor('#333333')
+              .layoutWeight(1)
+            
+            Text(UIHelpers.formatStatus(device.status))
+              .fontSize(14)
+              .fontColor(UIHelpers.getToneByStatus(device.status).text)
+          }
+          .width('100%')
+          .padding({ left: 8, right: 8 })
+        })
+      } else {
+        Text('暂无设备数据')
+          .fontSize(14)
+          .fontColor('#999999')
+          .textAlign(TextAlign.Center)
+          .width('100%')
+          .padding(20)
+      }
+    }
+    .width('100%')
+    .padding(16)
+    .backgroundColor('#FFFFFF')
+    .borderRadius(12)
+    .shadow({
+      radius: 4,
+      color: '#00000010',
+      offsetX: 0,
+      offsetY: 2
+    })
+  }
+
+  @Builder
+  PlanStatusCard() {
+    Column({ space: 12 }) {
+      Row() {
+        Text('计划状态')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#333333')
+        
+        Blank()
+        
+        Text(`启用: ${this.viewModel.appState.getEnabledPlanCount()}`)
+          .fontSize(14)
+          .fontColor('#007AFF')
+      }
+      .width('100%')
+
+      if (this.viewModel.appState.plans.length > 0) {
+        ForEach(this.viewModel.appState.plans.slice(0, 3), (plan: FeedingPlanSummary) => {
+          Row({ space: 12 }) {
+            Circle({ width: 8, height: 8 })
+              .fill(plan.enabled ? '#007AFF' : '#CCCCCC')
+            
+            Text(plan.planName)
+              .fontSize(16)
+              .fontColor('#333333')
+              .layoutWeight(1)
+            
+            Text(plan.enabled ? '启用' : '禁用')
+              .fontSize(14)
+              .fontColor(plan.enabled ? '#007AFF' : '#999999')
+          }
+          .width('100%')
+          .padding({ left: 8, right: 8 })
+        })
+      } else {
+        Text('暂无计划数据')
+          .fontSize(14)
+          .fontColor('#999999')
+          .textAlign(TextAlign.Center)
+          .width('100%')
+          .padding(20)
+      }
+    }
+    .width('100%')
+    .padding(16)
+    .backgroundColor('#FFFFFF')
+    .borderRadius(12)
+    .shadow({
+      radius: 4,
+      color: '#00000010',
+      offsetX: 0,
+      offsetY: 2
+    })
+  }
+
+  @Builder
+  AlertsCard() {
+    Column({ space: 12 }) {
+      Row() {
+        Text('警告信息')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#333333')
+        
+        Blank()
+        
+        if (this.viewModel.appState.alerts.length > 0) {
+          Text(`${this.viewModel.appState.alerts.length} 条`)
+            .fontSize(14)
+            .fontColor('#FF3B30')
+        }
+      }
+      .width('100%')
+
+      if (this.viewModel.appState.alerts.length > 0) {
+        ForEach(this.viewModel.appState.alerts.slice(0, 3), (alert: AlertItem) => {
+          Row({ space: 12 }) {
+            Circle({ width: 8, height: 8 })
+              .fill(UIHelpers.getToneByAlertLevel(alert.level).text)
+            
+            Column({ space: 4 }) {
+              Text(alert.message)
+                .fontSize(16)
+                .fontColor('#333333')
+                .maxLines(1)
+                .textOverflow({ overflow: TextOverflow.Ellipsis })
+              
+              Text(UIHelpers.formatAlertLevel(alert.level))
+                .fontSize(12)
+                .fontColor(UIHelpers.getToneByAlertLevel(alert.level).text)
+            }
+            .alignItems(HorizontalAlign.Start)
+            .layoutWeight(1)
+          }
+          .width('100%')
+          .padding({ left: 8, right: 8 })
+        })
+      } else {
+        Text('暂无警告信息')
+          .fontSize(14)
+          .fontColor('#999999')
+          .textAlign(TextAlign.Center)
+          .width('100%')
+          .padding(20)
+      }
+    }
+    .width('100%')
+    .padding(16)
+    .backgroundColor('#FFFFFF')
+    .borderRadius(12)
+    .shadow({
+      radius: 4,
+      color: '#00000010',
+      offsetX: 0,
+      offsetY: 2
+    })
+  }
+
+  @Builder
+  QuickActionsCard() {
+    Column({ space: 12 }) {
+      Text('快速操作')
+        .fontSize(18)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#333333')
+        .alignSelf(ItemAlign.Start)
+
+      Row({ space: 12 }) {
+        // 刷新数据按钮
+        Button('刷新数据')
+          .fontSize(14)
+          .fontColor('#FFFFFF')
+          .backgroundColor('#007AFF')
+          .borderRadius(8)
+          .padding({ left: 16, right: 16, top: 8, bottom: 8 })
+          .enabled(!this.viewModel.appState.isRefreshing)
+          .onClick(() => {
+            this.viewModel.handleRefresh();
+          })
+          .layoutWeight(1)
+
+        // 投喂所有设备按钮
+        Button('投喂所有')
+          .fontSize(14)
+          .fontColor('#FFFFFF')
+          .backgroundColor('#34C759')
+          .borderRadius(8)
+          .padding({ left: 16, right: 16, top: 8, bottom: 8 })
+          .enabled(this.viewModel.appState.devices.length > 0)
+          .onClick(() => {
+            this.feedAllDevices();
+          })
+          .layoutWeight(1)
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .padding(16)
+    .backgroundColor('#FFFFFF')
+    .borderRadius(12)
+    .shadow({
+      radius: 4,
+      color: '#00000010',
+      offsetX: 0,
+      offsetY: 2
+    })
+  }
+
+  /**
+   * 投喂所有设备
+   */
+  private async feedAllDevices(): Promise<void> {
+    for (const device of this.viewModel.appState.devices) {
+      if (device.status === 'online') {
+        await this.viewModel.feedDevice(device.id);
+      }
+    }
+  }
+}
