@@ -76,7 +76,7 @@ export struct PetView {
           .padding({ left: 12, right: 12, top: 6, bottom: 6 })
           .onClick(() => {
             this.viewModel.selectPet(pet.id);
-            this.viewModel.switchView(2); // 切换到健康视图
+            // 合并后保持在同一视图，由合并页展示健康数据
           })
       }
       .width('100%')

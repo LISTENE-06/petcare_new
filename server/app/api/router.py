@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from . import alerts, auth, devices, feeding, metrics, notifications, pets, rules
+from . import alerts, auth, devices, feeding, metrics, notifications, pets, rules, dashboard
 
 api_router = APIRouter()
 
@@ -14,4 +14,5 @@ api_router.include_router(alerts.router)
 api_router.include_router(pets.router)
 api_router.include_router(notifications.router)
 api_router.include_router(rules.router)
+api_router.include_router(dashboard.router)
 

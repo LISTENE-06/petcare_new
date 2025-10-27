@@ -55,6 +55,18 @@ class AlertService:
         self.session.refresh(alert)
         return alert
 
+    def ignore_alert(self, alert_id: int, owner_id: int) -> Alert:
+        """Mock ignore alert by marking status as 'deleted'."""
+        alert = self.session.get(Alert, alert_id)
+        if not alert:
+            raise ValueError("Alert not found")
+        alert.status = "deleted"
+        alert.acknowledged_at = datetime.utcnow()
+        self.session.add(alert)
+        self.session.commit()
+        self.session.refresh(alert)
+        return alert
+
     def load_rules(self) -> Iterable[Rule]:
         return self.session.exec(select(Rule).where(Rule.enabled == True)).all()  # noqa: E712
 

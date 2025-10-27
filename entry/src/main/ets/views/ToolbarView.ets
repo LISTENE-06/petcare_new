@@ -10,42 +10,22 @@ export struct ToolbarView {
 
   build() {
     Row() {
-      // 刷新按钮
-      Button() {
-        Image($r('app.media.startIcon'))
-          .width(20)
-          .height(20)
-          .fillColor(Color.White)
-      }
-      .width(40)
-      .height(40)
-      .borderRadius(20)
-      .backgroundColor('#007AFF')
-      .enabled(!this.viewModel.appState.isRefreshing)
-      .onClick(() => {
-        this.viewModel.handleRefresh();
-      })
-
-      Blank()
-
-      // 用户信息
-      Row({ space: 8 }) {
-        Text(this.viewModel.appState.username)
+      // 家庭与同步信息
+      Row({ space: 12 }) {
+        // 家庭选择（暂用标签，后续可改为下拉）
+        Text(this.viewModel.appState.householdName || '我的家庭')
           .fontSize(16)
           .fontColor('#333333')
           .fontWeight(FontWeight.Medium)
 
-        // 登出按钮
-        Button('登出')
-          .fontSize(14)
-          .fontColor('#FF3B30')
-          .backgroundColor(Color.Transparent)
-          .border({ width: 1, color: '#FF3B30', radius: 16 })
-          .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-          .onClick(() => {
-            this.viewModel.logout();
-          })
+        // 最后同步时间
+        Text(this.viewModel.appState.lastSync ? `最后同步 ${this.viewModel.appState.lastSync}` : '')
+          .fontSize(12)
+          .fontColor('#999999')
       }
+
+      // 右侧留白占位（不再显示账号与登出）
+      Blank()
     }
     .width('100%')
     .height(56)
@@ -141,7 +121,7 @@ export struct NavigationView {
       case VIEW_CONSTANTS.HEALTH:
         return '健康';
       case VIEW_CONSTANTS.PETS:
-        return '宠物';
+        return '宠物与健康';
       case VIEW_CONSTANTS.NOTIFICATIONS:
         return '通知';
       case VIEW_CONSTANTS.SETTINGS:

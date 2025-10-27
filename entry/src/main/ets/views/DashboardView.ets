@@ -11,6 +11,8 @@ export struct DashboardView {
 
   build() {
     Column({ space: 16 }) {
+      // 概览卡片
+      this.SummaryCard()
       // 设备状态卡片
       this.DeviceStatusCard()
       
@@ -26,6 +28,82 @@ export struct DashboardView {
     .width('100%')
     .padding(16)
     .backgroundColor('#F5F5F5')
+  }
+
+  @Builder
+  SummaryCard() {
+    Column({ space: 8 }) {
+      Row() {
+        Text(this.viewModel.appState.householdName || '我的家庭')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#333333')
+
+        Blank()
+
+        Text(this.viewModel.appState.lastSync ? `最后同步 ${this.viewModel.appState.lastSync}` : '')
+          .fontSize(12)
+          .fontColor('#999999')
+      }
+      .width('100%')
+
+      Row({ space: 16 }) {
+        Column() {
+          Text('在线设备')
+            .fontSize(12)
+            .fontColor('#666666')
+          Text(String(this.viewModel.appState.dashboardStats?.onlineDevices ?? this.viewModel.appState.getOnlineDeviceCount()))
+            .fontSize(20)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#34C759')
+        }
+        .layoutWeight(1)
+
+        Column() {
+          Text('启用计划')
+            .fontSize(12)
+            .fontColor('#666666')
+          Text(String(this.viewModel.appState.dashboardStats?.enabledPlans ?? this.viewModel.appState.getEnabledPlanCount()))
+            .fontSize(20)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#007AFF')
+        }
+        .layoutWeight(1)
+
+        Column() {
+          Text('今日投喂')
+            .fontSize(12)
+            .fontColor('#666666')
+          Text(`${this.viewModel.appState.dashboardStats?.todayFedGrams ?? 0} g`)
+            .fontSize(20)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#333333')
+        }
+        .layoutWeight(1)
+
+        Column() {
+          Text('下次喂食')
+            .fontSize(12)
+            .fontColor('#666666')
+          Text(this.viewModel.appState.dashboardStats?.nextFeedingTime ?? '-')
+            .fontSize(20)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#333333')
+        }
+        .layoutWeight(1)
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .padding(16)
+    .backgroundColor('#FFFFFF')
+    .borderRadius(12)
+    .shadow({
+      radius: 4,
+      color: '#00000010',
+      offsetX: 0,
+      offsetY: 2
+    })
   }
 
   @Builder

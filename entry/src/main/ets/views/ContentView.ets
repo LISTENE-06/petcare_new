@@ -2,8 +2,7 @@ import { MainViewModel } from '../viewmodels/MainViewModel';
 import { VIEW_CONSTANTS, AppState } from '../models/AppState';
 import { DashboardView } from './DashboardView';
 import { FeedingView } from './FeedingView';
-import { HealthView } from './HealthView';
-import { PetView } from './PetView';
+import { PetsHealthView } from './PetsHealthView';
 import { NotificationView } from './NotificationView';
 import { SettingsView } from './SettingsView';
 
@@ -21,15 +20,14 @@ export struct ContentView {
       if (this.appState.statusMessage) {
         Row() {
           Text(this.appState.statusMessage)
-            .fontSize(14)
-            .fontColor(this.getStatusColor())
-            .maxLines(2)
+            .fontSize(12)
+            .fontColor('#999999')
+            .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
         }
         .width('100%')
-        .padding({ left: 16, right: 16, top: 8, bottom: 8 })
-        .backgroundColor(this.getStatusBackgroundColor())
-        .justifyContent(FlexAlign.Center)
+        .padding({ left: 16, right: 16, top: 4, bottom: 4 })
+        .justifyContent(FlexAlign.Start)
       }
 
       // 主要内容区域
@@ -48,10 +46,8 @@ export struct ContentView {
       DashboardView({ viewModel: $viewModel })
     } else if (this.appState.activeView === VIEW_CONSTANTS.FEEDING) {
       FeedingView({ viewModel: $viewModel })
-    } else if (this.appState.activeView === VIEW_CONSTANTS.HEALTH) {
-      HealthView({ viewModel: $viewModel })
-    } else if (this.appState.activeView === VIEW_CONSTANTS.PETS) {
-      PetView({ viewModel: $viewModel })
+    } else if (this.appState.activeView === VIEW_CONSTANTS.HEALTH || this.appState.activeView === VIEW_CONSTANTS.PETS) {
+      PetsHealthView({ viewModel: $viewModel })
     } else if (this.appState.activeView === VIEW_CONSTANTS.NOTIFICATIONS) {
       NotificationView({ viewModel: $viewModel })
     } else if (this.appState.activeView === VIEW_CONSTANTS.SETTINGS) {

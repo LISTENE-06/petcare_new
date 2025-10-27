@@ -66,6 +66,25 @@ class FeedingService:
         query = select(FeedingPlan).join(Pet).where(Pet.owner_id == owner_id)
         return self.session.exec(query).all()
 
+    def skip_next(self, plan_id: int, owner_id: int) -> FeedingPlan:
+        """Mock skip the next scheduled feeding task by marking the first future task as 'skipped'."""
+        plan = self._get_owned_plan(plan_id, owner_id)
+        now = datetime.now(timezone.utc)
+        future_tasks = (
+            self.session.exec(
+                select(FeedingTask).where(FeedingTask.plan_id == plan.id, FeedingTask.scheduled_at >= now).order_by(FeedingTask.scheduled_at)
+            ).all()
+            or []
+        )
+        if future_tasks:
+            task = future_tasks[0]
+            task.status = "skipped"
+            task.result = "Skipped by user"
+            self.session.add(task)
+            self.session.commit()
+            self.session.refresh(task)
+        return plan
+
     def create_task_for_plan(self, plan: FeedingPlan, scheduled_at: datetime) -> FeedingTask:
         task = FeedingTask(plan_id=plan.id, scheduled_at=scheduled_at)
         self.session.add(task)

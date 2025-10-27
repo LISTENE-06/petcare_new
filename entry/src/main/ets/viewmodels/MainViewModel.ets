@@ -19,8 +19,7 @@ export class MainViewModel {
   public readonly navItems: number[] = [
     VIEW_CONSTANTS.DASHBOARD,
     VIEW_CONSTANTS.FEEDING,
-    VIEW_CONSTANTS.HEALTH,
-    VIEW_CONSTANTS.PETS,
+    VIEW_CONSTANTS.PETS, // 合并后的“宠物与健康”
     VIEW_CONSTANTS.NOTIFICATIONS,
     VIEW_CONSTANTS.SETTINGS
   ];
@@ -235,7 +234,8 @@ export class MainViewModel {
         this.loadPlans(),
         this.loadAlerts(),
         this.loadPets(),
-        this.loadPreferences()
+        this.loadPreferences(),
+        this.loadDashboardSummary()
       ]);
     } catch (error) {
       console.error('加载数据失败:', error);
@@ -329,6 +329,20 @@ export class MainViewModel {
       this.appState.activityMetrics = activityMetrics;
     } catch (error) {
       console.error('加载健康指标失败:', error);
+    }
+  }
+
+  /**
+   * 加载仪表盘摘要
+   */
+  private async loadDashboardSummary(): Promise<void> {
+    try {
+      const summary = await this.api.fetchDashboardSummary();
+      this.appState.householdName = summary.householdName;
+      this.appState.lastSync = summary.lastSync;
+      this.appState.dashboardStats = summary.stats;
+    } catch (error) {
+      console.error('加载仪表盘摘要失败:', error);
     }
   }
   

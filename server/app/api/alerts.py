@@ -23,3 +23,10 @@ def acknowledge_alert(alert_id: int, db=Depends(get_db), current_user=Depends(ge
     alert = service.acknowledge_alert(alert_id, current_user.id)
     return ApiResponse(data=alert)
 
+
+@router.post("/{alert_id}/ignore", response_model=ApiResponse[AlertAckResponse])
+def ignore_alert(alert_id: int, db=Depends(get_db), current_user=Depends(get_current_user)):
+    service = AlertService(db)
+    alert = service.ignore_alert(alert_id, current_user.id)
+    return ApiResponse(data=alert)
+

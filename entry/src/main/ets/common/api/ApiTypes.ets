@@ -83,3 +83,16 @@ export interface MedicalRecord {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface DashboardStats {
+  onlineDevices: number;
+  enabledPlans: number;
+  todayFedGrams: number;
+  nextFeedingTime?: string;
+}
+
+export interface DashboardSummary {
+  householdName: string;
+  lastSync: string;
+  stats: DashboardStats;
+}

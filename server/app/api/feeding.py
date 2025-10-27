@@ -63,3 +63,10 @@ def simulate_plan(plan_id: int, db=Depends(get_db), current_user=Depends(get_cur
     schedule = service.simulate_plan(plan)
     return ApiResponse(data=[timestamp.isoformat() for timestamp in schedule])
 
+
+@router.post("/{plan_id}/skip", response_model=Message)
+def skip_next(plan_id: int, db=Depends(get_db), current_user=Depends(get_current_user)):
+    service = FeedingService(db)
+    service.skip_next(plan_id, current_user.id)
+    return Message(message="Skipped next feeding")
+

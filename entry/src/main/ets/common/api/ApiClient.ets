@@ -1,6 +1,7 @@
 import httpClient from '@ohos.net.http';
 import {
   AlertItem,
+  DashboardSummary,
   DeviceSummary,
   FeedingPlanSummary,
   FeedingSlot,
@@ -104,6 +105,19 @@ interface MedicalRecordResponseItem {
   updated_at: string;
 }
 
+interface DashboardStatsResponseItem {
+  online_devices: number;
+  enabled_plans: number;
+  today_fed_grams: number;
+  next_feeding_time?: string;
+}
+
+interface DashboardSummaryResponseItem {
+  household_name: string;
+  last_sync: string;
+  stats: DashboardStatsResponseItem;
+}
+
 interface LoginPayload {
   username: string;
   password: string;
@@ -121,6 +135,10 @@ interface NotificationPreferencePayload {
 
 interface FeedCommandPayload {
   grams: number;
+}
+
+interface FeedingPlanUpdatePayload {
+  enabled: boolean;
 }
 
 interface QueryPair {
@@ -261,6 +279,21 @@ export class ApiClient {
     return result;
   }
 
+  async fetchDashboardSummary(): Promise<DashboardSummary> {
+    const response = await this.request<DashboardSummaryResponseItem>(httpClient.RequestMethod.GET, '/dashboard/summary');
+    const dto: DashboardSummary = {
+      householdName: response.household_name,
+      lastSync: response.last_sync,
+      stats: {
+        onlineDevices: response.stats.online_devices,
+        enabledPlans: response.stats.enabled_plans,
+        todayFedGrams: response.stats.today_fed_grams,
+        nextFeedingTime: response.stats.next_feeding_time,
+      },
+    };
+    return dto;
+  }
+
   async fetchAlerts(): Promise<AlertItem[]> {
     const response = await this.request<ApiResponse<AlertResponseItem[]>>(httpClient.RequestMethod.GET, '/alerts/');
     const result: AlertItem[] = [];
@@ -280,6 +313,11 @@ export class ApiClient {
       }
     }
     return result;
+  }
+
+  async ignoreAlert(alertId: number): Promise<void> {
+    const path = '/alerts/' + alertId.toString() + '/ignore';
+    await this.request<ApiResponse<object>>(httpClient.RequestMethod.POST, path);
   }
 
   async fetchPets(): Promise<PetProfile[]> {
@@ -333,6 +371,12 @@ export class ApiClient {
     await this.request<ApiResponse<NotificationPreferenceResponseItem>>(httpClient.RequestMethod.POST, '/notifications/', payload);
   }
 
+  async updateFeedingPlanEnabled(planId: number, enabled: boolean): Promise<void> {
+    const path = '/feeding-plans/' + planId.toString();
+    const payload: FeedingPlanUpdatePayload = { enabled: enabled };
+    await this.request<ApiResponse<object>>(httpClient.RequestMethod.PUT, path, payload);
+  }
+
   async fetchMetrics(petId: number, metric: string, range: string): Promise<MetricPoint[]> {
     const queryPairs: QueryPair[] = [
       { key: 'metric', value: metric },
@@ -365,6 +409,11 @@ export class ApiClient {
     const path = '/feeding-plans/' + planId.toString() + '/simulate';
     const response = await this.request<ApiResponse<string[]>>(httpClient.RequestMethod.POST, path);
     return response.data || [];
+  }
+
+  async skipPlanOnce(planId: number): Promise<void> {
+    const path = '/feeding-plans/' + planId.toString() + '/skip';
+    await this.request<ApiResponse<object>>(httpClient.RequestMethod.POST, path);
   }
 
   async sendFeedCommand(deviceId: number, grams: number): Promise<void> {

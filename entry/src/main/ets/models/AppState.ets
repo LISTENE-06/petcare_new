@@ -8,6 +8,7 @@ import {
   NotificationPreference,
   PetProfile,
   TokenPair,
+  DashboardStats,
 } from '../common/api/ApiTypes';
 
 /**
@@ -34,6 +35,11 @@ export class AppState {
   pets: PetProfile[] = [];
   preferences: NotificationPreference[] = [];
   medicalRecords: MedicalRecord[] = [];
+
+  // 仪表盘摘要
+  householdName: string = '';
+  lastSync: string = '';
+  dashboardStats?: DashboardStats = undefined;
   
   // 健康数据
   weightMetrics: MetricPoint[] = [];
@@ -64,6 +70,10 @@ export class AppState {
     this.pets = [];
     this.preferences = [];
     this.medicalRecords = [];
+
+    this.householdName = '';
+    this.lastSync = '';
+    this.dashboardStats = undefined;
     this.weightMetrics = [];
     this.intakeMetrics = [];
     this.activityMetrics = [];
