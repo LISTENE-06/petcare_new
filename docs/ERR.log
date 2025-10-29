@@ -1,90 +1,95 @@
-﻿10-29 15:25:08.606   25118-25118   C02805/InputKeyFlow             com.seimo...lication  I     [][OnPointerEvent:216] ac: down: 1167
-10-29 15:25:08.606   25118-25118   C02805/InputKeyFlow             com.seimo...lication  I     [P:D:1167][OnPointerEvent:639] recv
-10-29 15:25:08.606   25118-25118   C04213/InputKeyFlow             com.seimo...lication  I     [] HandleInputEvent(93): eid:45,InputId:1167,wid:38,ac:2
-10-29 15:25:08.606   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] ITK Id:1167, fId:0, T:0, I=0, M=0
-10-29 15:25:08.607   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] ITK Id:1167, TTHNI:fId: 0{ T: Refresh, D: 7 };{ T: Scroll, D: 8 };{ T: Button, D: 22 };
-10-29 15:25:08.607   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] ITK Id:1167, TTHRTI: T ClickRecognizer info: { T: Scroll }; { T: Button };T PanRecognizer info: { T: Scroll }; { T: Refresh };
-10-29 15:25:08.607   25118-25118   C03945/AceStateStyle            com.seimo...lication  I     [(100000:100000:scope)] Handle TouchDown event node: Button
-10-29 15:25:08.607   25118-25118   C03919/AceInputTracking         com.seimo...lication  I     [(100000:100000:scope)] Consumed id:1167, last id:1159
-10-29 15:25:08.607   25118-25118   C04213/InputKeyFlow             com.seimo...lication  I     [] ConsumePointerEventInner(1171): InputId:1167,wid:38,pointId:0,srcType:2,rect:[0,0,1316,2832],notify:1
-10-29 15:25:08.720   25118-25118   C02805/InputKeyFlow             com.seimo...lication  I     [][OnPointerEvent:216] ac: up: 1168
-10-29 15:25:08.720   25118-25118   C02805/InputKeyFlow             com.seimo...lication  I     [P:U:1168][OnPointerEvent:639] recv
-10-29 15:25:08.720   25118-25118   C04213/InputKeyFlow             com.seimo...lication  I     [] HandleInputEvent(93): eid:46,InputId:1168,wid:38,ac:4
-10-29 15:25:08.720   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] ITK Id:1168, fId:0, T:1, I=0, M=0
-10-29 15:25:08.720   25118-25118   C03945/AceStateStyle            com.seimo...lication  I     [(100000:100000:scope)] Handle TouchUp or Cancel event node: Button
-10-29 15:25:08.721   25118-25118   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-29 15:25:08.721   25118-25118   C0390b/AceScrollable            com.seimo...lication  I     [(100000:100000:scope)] Scrollable GestureJudge:0, 0
-10-29 15:25:08.721   25118-25118   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click gesture judge reject
-10-29 15:25:08.721   25118-25118   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-29 15:25:08.721   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] CLK RACC, T: Button
-10-29 15:25:08.721   25118-25118   C03919/AceInputTracking         com.seimo...lication  I     [(100000:100000:scope)] Consumed id:1168, last id:1159
-10-29 15:25:08.721   25118-25118   C04213/InputKeyFlow             com.seimo...lication  I     [] ConsumePointerEventInner(1171): InputId:1168,wid:38,pointId:0,srcType:2,rect:[0,0,1316,2832],notify:1
-10-29 15:25:08.747   25118-25118   C03906/AceVideo                 com.seimo...lication  W     [(100000:100000:scope)] MediaPlayer surface is not valid
-10-29 15:25:08.748   25118-25118   C03906/AceVideo                 com.seimo...lication  I     [(100000:100000:scope)] Src image is not valid.
-10-29 15:25:08.748   25118-25118   C03906/AceVideo                 com.seimo...lication  W     [(100000:100000:scope)] MediaPlayer surface is not valid
-10-29 15:25:08.749   25118-25118   C03906/AceVideo                 com.seimo...lication  W     [(100000:100000:scope)] MediaPlayer surface is not valid
-10-29 15:25:08.750   25118-25118   C03906/AceVideo                 com.seimo...lication  I     [(100000:100000:scope)] Video[194] create MediaPlayer.
-10-29 15:25:08.750   25118-25118   C02b2b/PlayerImpl               com.seimo...lication  I     #103 PlayerImpl:0x89BCA8 traceId not valid
-10-29 15:25:08.753   25118-25118   C02b24/TaskInner                com.seimo...lication  I     [a92ab3c154b7502, 0, 0] [Task]:>> OS_Ply_HiAppEvent groupId:HiAppEventGroup type:6 ctor
-10-29 15:25:08.753   25118-25118   C02b24/PipelineTreadPool        com.seimo...lication  I     [a92ab3c154b7502, 0, 0] (PipeLineThread(), 131): PipeLineThread groupId:OS_Ply_HiAppEvent3 type:6 created call
-10-29 15:25:08.753   25118-25118   C02b24/Thread                   com.seimo...lication  I     [a92ab3c154b7502, 0, 0] (CreateThread(), 97): thread OS_Ply_HiAppEvent3_S create success
-10-29 15:25:08.753   25118-25118   C02b24/Thread                   com.seimo...lication  W     [a92ab3c154b7502, 0, 0] (SetNameInternal(), 124): task name OS_Ply_HiAppEvent3_S exceed max size: 15
-10-29 15:25:08.753   25118-25118   C02b24/TaskInner                com.seimo...lication  I     [a92ab3c154b7502, 0, 0] [Task]:>> OS_Ply_HiAppEvent Init
-10-29 15:25:08.753   25118-26565   C02b24/PipelineTreadPool        com.seimo...lication  I     (Run(), 178): PipeLineThread OS_Ply_HiAppEvent3_S run enter
-10-29 15:25:08.754   25118-25280   C03906/AceVideo                 com.seimo...lication  I     [a92ab3c154b7502, 0, 0] [(100000:100000:scope)] Video[194] trigger mediaPlayer play
-10-29 15:25:08.754   25118-25280   C03900/Ace                      com.seimo...lication  I     [a92ab3c154b7502, 0, 0] [(100000:100000:scope)] Media player start to play.
-10-29 15:25:08.754   25118-25274   C02b2b/FdUtils                  com.seimo...lication  W     [a92ab3c154b7502, 0, 0] #73 Getxattr value failed, errno is No data available
-10-29 15:25:08.754   25118-25274   C02b2b/FdUtils                  com.seimo...lication  W     [a92ab3c154b7502, 0, 0] #62 === fd is cloud
-10-29 15:25:08.754   25118-25280   C02b2b/MonitorClientObject      com.seimo...lication  I     [a92ab3c154b7502, 0, 0] #30 0x6CE8C0 EnableMonitor
-10-29 15:25:08.754   25118-25280   C02b2b/MonitorClient            com.seimo...lication  I     [a92ab3c154b7502, 0, 0] #83 0x6CE8C0 StartClick
-10-29 15:25:08.758   25118-25263   C03900/Ace                      com.seimo...lication  I     [(100000:100000:scope)] Invalid state
-10-29 15:25:08.758   25118-25118   C03906/AceVideo                 com.seimo...lication  I     [(100000:100000:scope)] Video[194] Player current status is INITIALIZED.
-10-29 15:25:08.758   25118-25274   C02b2b/PlayerImpl               com.seimo...lication  I     [a92ab3c154b7502, 0, 0] #195 PlayerImpl:0x89BCA8 SetSourceTask dupFd
-10-29 15:25:08.758   25118-25274   C03900/Ace                      com.seimo...lication  I     [a92ab3c154b7502, 0, 0] [(100000:100000:scope)] Source without fd, just return true.
-10-29 15:25:08.758   25118-25118   C02b2b/PlayerServiceProxy       com.seimo...lication  I     [a92ab3c154b7502, 0, 0] #876 0x93B750 surfaceFormat is !
-10-29 15:25:08.775   25118-25263   C03900/Ace                      com.seimo...lication  I     [(100000:100000:scope)] Invalid state
-10-29 15:25:08.775   25118-25263   C02b2b/PlayerListenerStub       com.seimo...lication  I     #97 DisableMonitor, type = 5, extra = 0.
-10-29 15:25:08.775   25118-25263   C02b2b/MonitorClient            com.seimo...lication  I     #113 0x6CE8C0 StopClick
-10-29 15:25:08.775   25118-25118   C03906/AceVideo                 com.seimo...lication  I     [(100000:100000:scope)] Video[194] Player current status is ERROR.
-10-29 15:25:08.775   25118-26567   C02b2b/MonitorClient            com.seimo...lication  I     #152 0x974308 objSet empty.
-10-29 15:25:08.775   25118-26567   C02b2b/MonitorClient            com.seimo...lication  I     #167 0x974308 ClickThread End
-10-29 15:25:08.775   25118-26567   C02b2b/MonitorClient            com.seimo...lication  I     #181 objSetsize 0, clientDestroy 0.
-10-29 15:25:08.776   25118-25263   C02b2b/PlayerImpl               com.seimo...lication  I     #1038 PlayerImplCallback apiVersion 19
-10-29 15:25:08.776   25118-25263   C03900/Ace                      com.seimo...lication  E     [(-1:100000:singleton)] OnError callback, errorCode: 331350546, error message: unsupport interface, unsupport video decoder type
-10-29 15:25:08.776   25118-25118   C01406/RSNode                   com.seimo...lication  I     RSNode::AddChild, Id: 107880988541104, SurfaceNode:[Id: 107880988541103, name: MediaPlayerSurface]
-10-29 15:25:08.776   25118-25118   A03d00/JSAPP                    com.seimo...lication  E     Video 播放错误：可能为解码失败或资源不可用
-10-29 15:25:11.224   25118-25118   C02805/InputKeyFlow             com.seimo...lication  I     [][OnPointerEvent:216] ac: down: 1169
-10-29 15:25:11.224   25118-25118   C02805/InputKeyFlow             com.seimo...lication  I     [P:D:1169][OnPointerEvent:639] recv
-10-29 15:25:11.224   25118-25118   C04213/InputKeyFlow             com.seimo...lication  I     [] HandleInputEvent(93): eid:47,InputId:1169,wid:38,ac:2
-10-29 15:25:11.224   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] ITK Id:1169, fId:0, T:0, I=0, M=0
-10-29 15:25:11.225   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] ITK Id:1169, TTHNI:fId: 0{ T: Refresh, D: 7 };{ T: Scroll, D: 8 };{ T: Button, D: 22 };
-10-29 15:25:11.225   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] ITK Id:1169, TTHRTI: T ClickRecognizer info: { T: Scroll }; { T: Button };T PanRecognizer info: { T: Scroll }; { T: Refresh };
-10-29 15:25:11.225   25118-25118   C03945/AceStateStyle            com.seimo...lication  I     [(100000:100000:scope)] Handle TouchDown event node: Button
-10-29 15:25:11.225   25118-25118   C03919/AceInputTracking         com.seimo...lication  I     [(100000:100000:scope)] Consumed id:1169, last id:1159
-10-29 15:25:11.225   25118-25118   C04213/InputKeyFlow             com.seimo...lication  I     [] ConsumePointerEventInner(1171): InputId:1169,wid:38,pointId:0,srcType:2,rect:[0,0,1316,2832],notify:1
-10-29 15:25:11.358   25118-25118   C02805/InputKeyFlow             com.seimo...lication  I     [][OnPointerEvent:216] ac: up: 1170
-10-29 15:25:11.358   25118-25118   C02805/InputKeyFlow             com.seimo...lication  I     [P:U:1170][OnPointerEvent:639] recv
-10-29 15:25:11.358   25118-25118   C04213/InputKeyFlow             com.seimo...lication  I     [] HandleInputEvent(93): eid:48,InputId:1170,wid:38,ac:4
-10-29 15:25:11.359   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] ITK Id:1170, fId:0, T:1, I=0, M=0
-10-29 15:25:11.359   25118-25118   C03945/AceStateStyle            com.seimo...lication  I     [(100000:100000:scope)] Handle TouchUp or Cancel event node: Button
-10-29 15:25:11.359   25118-25118   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-29 15:25:11.359   25118-25118   C0390b/AceScrollable            com.seimo...lication  I     [(100000:100000:scope)] Scrollable GestureJudge:0, 0
-10-29 15:25:11.359   25118-25118   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click gesture judge reject
-10-29 15:25:11.359   25118-25118   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-29 15:25:11.359   25118-25118   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] CLK RACC, T: Button
-10-29 15:25:11.359   25118-25118   C03919/AceInputTracking         com.seimo...lication  I     [(100000:100000:scope)] Consumed id:1170, last id:1159
-10-29 15:25:11.359   25118-25118   C04213/InputKeyFlow             com.seimo...lication  I     [] ConsumePointerEventInner(1171): InputId:1170,wid:38,pointId:0,srcType:2,rect:[0,0,1316,2832],notify:1
-10-29 15:25:11.373   25118-25118   C01406/OHOS::RS                 com.seimo...lication  I     RSSurfaceNode::~RSSurfaceNode, Node: 107880988541103, Name: MediaPlayerSurface
-10-29 15:25:11.373   25118-25118   C02b24/TaskInner                com.seimo...lication  I     [Task]:OS_Ply_HiAppEvent DeInit
-10-29 15:25:11.373   25118-25118   C02b24/PipelineTreadPool        com.seimo...lication  E     (RemoveTask(), 223): PipeLineThread OS_Ply_HiAppEvent3_S remove all Task
-10-29 15:25:11.373   25118-25118   C02b24/PipelineTreadPool        com.seimo...lication  I     (DestroyThread(), 112): DestroyThread groupId:OS_Ply_HiAppEvent3
-10-29 15:25:11.373   25118-25118   C02b24/PipelineTreadPool        com.seimo...lication  I     (Exit(), 162): PipeLineThread OS_Ply_HiAppEvent3_S exit
-10-29 15:25:11.373   25118-26565   C02b24/Thread                   com.seimo...lication  W     (Run(), 162): Thread OS_Ply_HiAppEvent3_S exited...
-10-29 15:25:11.373   25118-25118   C02b24/TaskInner                com.seimo...lication  I     [Task]:OS_Ply_HiAppEvent DeInit done
-10-29 15:25:11.373   25118-25118   C02b24/PipelineTreadPool        com.seimo...lication  W     (Exit(), 160): FALSE_RETURN !threadExit_.load() && loop_
-10-29 15:25:11.373   25118-25118   C02b2b/PlayerImpl               com.seimo...lication  I     #117 PlayerImpl:0x89BCA8 traceId valid
-10-29 15:25:11.373   25118-25118   C02d33/HiTraceC                 com.seimo...lication  W     HiTraceEnd failed: invalid thread id.
-10-29 15:25:17.824   25118-25215   C01719/ffrt                     com.seimo...lication  W     26:RecordWorkerStatusInfo:494 start:qos:2 cnt:5 tids:26461,26462,26463,26566,26584 qos:3 cnt:1 tids:26478 qos:4 cnt:1 tids:26469 qos:5 cnt:2 tids:26560,26571
-10-29 15:25:17.824   25118-25215   C01719/ffrt                     com.seimo...lication  W     27:RecordWorkerStatusInfo:497 exit:qos:2 cnt:5 tids:26461,26462,26463,26584,26566 qos:3 cnt:1 tids:26478 qos:4 cnt:1 tids:26469 qos:5 cnt:2 tids:26560,26571
-10-29 15:25:29.701   25118-25215   C01719/ffrt                     com.seimo...lication  W     28:RecordWorkerStatusInfo:494 start:qos:3 cnt:1 tids:26791
-10-29 15:25:29.701   25118-25215   C01719/ffrt                     com.seimo...lication  W     29:RecordWorkerStatusInfo:497 exit:qos:3 cnt:1 tids:26791
+﻿> hvigor ERROR: Failed :entry:default@CompileArkTS... 
+> hvigor WARN: 
+1 WARN: ArkTS:WARN: For details about ArkTS syntax errors, see FAQs
+2 WARN: ArkTS:WARN File: D:/OHOS/PetCare/entry/src/main/ets/entryability/EntryAbility.ets:10:5
+ Function may throw exceptions. Special handling is required.
+
+3 WARN: ArkTS:WARN File: D:/OHOS/PetCare/entry/src/main/ets/entryability/EntryAbility.ets:31:5
+ Function may throw exceptions. Special handling is required.
+
+4 WARN: ArkTS:WARN File: D:/OHOS/PetCare/entry/src/main/ets/common/api/ApiClient.ets:544:28
+ Function may throw exceptions. Special handling is required.
+
+5 WARN: ArkTS:WARN File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:63:19
+ 'getContext' has been deprecated.
+
+6 WARN: ArkTS:WARN File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:65:31
+ 'getRawFileDescriptor' has been deprecated.
+
+7 WARN: ArkTS:WARN File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:72:16
+ 'closeRawFileDescriptor' has been deprecated.
+
+> hvigor ERROR: ArkTS Compiler Error
+1 ERROR: 10605040 ArkTS Compiler Error
+Error Message: Object literals cannot be used as type declarations (arkts-no-obj-literals-as-types) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:36:35
+
+
+2 ERROR: 10605017 ArkTS Compiler Error
+Error Message: Indexed signatures are not supported (arkts-no-indexed-signatures) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:36:37
+
+
+3 ERROR: 10605038 ArkTS Compiler Error
+Error Message: Object literal must correspond to some explicitly declared class or interface (arkts-no-untyped-obj-literals) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:36:83
+
+
+4 ERROR: 10605144 ArkTS Compiler Error
+Error Message: Usage of standard library is restricted (arkts-limited-stdlib) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:58:9
+
+
+5 ERROR: 10605008 ArkTS Compiler Error
+Error Message: Use explicit types instead of "any", "unknown" (arkts-no-any-unknown) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:66:13
+
+
+6 ERROR: 10605008 ArkTS Compiler Error
+Error Message: Use explicit types instead of "any", "unknown" (arkts-no-any-unknown) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:70:13
+
+
+7 ERROR: 10605038 ArkTS Compiler Error
+Error Message: Object literal must correspond to some explicitly declared class or interface (arkts-no-untyped-obj-literals) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:74:30
+
+
+8 ERROR: 10605099 ArkTS Compiler Error
+Error Message: It is possible to spread only arrays or classes derived from arrays into the rest parameter or array literals (arkts-no-spread) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:74:32
+
+
+9 ERROR: 10605001 ArkTS Compiler Error
+Error Message: Objects with property names that are not identifiers are not supported (arkts-identifiers-as-prop-names) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:74:57
+
+
+10 ERROR: 10605038 ArkTS Compiler Error
+Error Message: Object literal must correspond to some explicitly declared class or interface (arkts-no-untyped-obj-literals) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:77:30
+
+
+11 ERROR: 10605099 ArkTS Compiler Error
+Error Message: It is possible to spread only arrays or classes derived from arrays into the rest parameter or array literals (arkts-no-spread) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:77:32
+
+
+12 ERROR: 10605001 ArkTS Compiler Error
+Error Message: Objects with property names that are not identifiers are not supported (arkts-identifiers-as-prop-names) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:77:57
+
+
+13 ERROR: 10605144 ArkTS Compiler Error
+Error Message: Usage of standard library is restricted (arkts-limited-stdlib) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:226:19
+
+
+14 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:226:74
+
+
+15 ERROR: 10605029 ArkTS Compiler Error
+Error Message: Indexed access is not supported for fields (arkts-no-props-by-index) At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:229:25
+
+
+16 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Cannot find module '@ohos.multimedia.avmetadata' or its corresponding type declarations. At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:6:24
+
+
+17 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Argument of type 'RawFileDescriptor' is not assignable to parameter of type 'string'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:72:39
+
+
+18 ERROR: 10905204 ArkTS Compiler Error
+Error Message: 'this.extractFirstFrameFor(cam.id);' does not meet UI component syntax. At File: D:/OHOS/PetCare/entry/src/main/ets/views/DashboardView.ets:225:15
+
+
+COMPILE RESULT:FAIL {ERROR:19 WARN:7}

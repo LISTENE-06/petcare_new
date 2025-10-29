@@ -2,11 +2,6 @@ import { MainViewModel } from '../viewmodels/MainViewModel';
 import { AppState } from '../models/AppState';
 import { UIHelpers } from '../models/UIHelpers';
 import { DeviceSummary, FeedingPlanSummary, AlertItem } from '../common/api/ApiTypes';
-// 首帧提取与图像模糊相关 API（按 HarmonyOS NEXT 对应导入）
-import avmetadata from '@ohos.multimedia.avmetadata';
-import image from '@ohos.multimedia.image';
-import resourceManager from '@ohos.resourceManager';
-import { uiEffect } from '@kit.ArkGraphics2D';
 
 // 本地视频监控 Mock 类型（ArkTS 需使用显式 interface）
 interface CameraMock {
@@ -32,10 +27,6 @@ export struct DashboardView {
   ];
   // ArkTS 要求 @State 指定默认值，使用 -1 表示未播放
   @State playingCameraId: number = -1;
-  // 首帧缓存：key 为 cameraId，value 为 PixelMap（null 表示提取失败，未定义表示未提取）
-  @State private firstFrameCache: { [cameraId: number]: image.PixelMap | null } = {};
-  // 提取中的相机集合，避免重复提取
-  private firstFrameLoading: Set<number> = new Set();
 
   // 视频控制器：用于在 onPrepared 后显式启动，提升兼容性
   private videoController: VideoController = new VideoController();
@@ -48,36 +39,6 @@ export struct DashboardView {
     // return $rawfile('mock.mp4');
     // 公网示例资源（用于验证解码链路）：
     return 'https://www.w3schools.com/html/mov_bbb.mp4';
-  }
-
-  /**
-   * 提取 rawfile/mock.mov 的首帧作为封面（PixelMap）
-   * 说明：使用 rawfile 保证离线、稳定，避免网络视频源首帧拉取不确定性。
-   */
-  private async extractFirstFrameFor(camId: number): Promise<void> {
-    if (this.firstFrameCache.hasOwnProperty(String(camId)) || this.firstFrameLoading.has(camId)) {
-      return;
-    }
-    this.firstFrameLoading.add(camId);
-    try {
-      const ctx = getContext(this);
-      const rm = ctx.resourceManager as resourceManager.ResourceManager;
-      const fdInfo = await rm.getRawFileDescriptor('mock.mov');
-      const helper = avmetadata.createAVMetadataHelper();
-      // 设置资源来源（fd + offset + length）
-      await helper.setSource(fdInfo.fd, fdInfo.offset, fdInfo.length);
-      // 抓取 0us 位置的像素帧
-      const pixelMap = await helper.fetchVideoPixelMapByTime(0);
-      await helper.release();
-      await rm.closeRawFileDescriptor(fdInfo);
-      // 写入状态缓存
-      this.firstFrameCache = { ...this.firstFrameCache, [camId]: pixelMap };
-    } catch (err) {
-      console.error('提取视频首帧失败:', JSON.stringify(err));
-      this.firstFrameCache = { ...this.firstFrameCache, [camId]: null };
-    } finally {
-      this.firstFrameLoading.delete(camId);
-    }
   }
 
   build() {
@@ -199,7 +160,7 @@ export struct DashboardView {
       if (this.cameras.length > 0) {
         ForEach(this.cameras, (cam: CameraMock) => {
           Column({ space: 8 }) {
-            // 预览区域：播放中显示视频；未播放时显示首帧高斯模糊封面
+            // 预览区域：在占位卡片内播放视频或显示占位信息
             if (this.playingCameraId === cam.id) {
               Video({ src: this.getMockVideoSrc(), controller: this.videoController })
                 .width('100%')
@@ -221,65 +182,24 @@ export struct DashboardView {
                   console.error('Video 播放错误：可能为解码失败或资源不可用');
                 })
             } else {
-              // 触发一次（幂等）首帧提取
-              this.extractFirstFrameFor(cam.id);
-              if (this.firstFrameCache.hasOwnProperty(String(cam.id)) && this.firstFrameCache[cam.id] instanceof Object) {
-                // 已有首帧：显示模糊封面
-                Stack() {
-                  Image(this.firstFrameCache[cam.id] as image.PixelMap)
-                    .width('100%')
-                    .height(120)
-                    .borderRadius(8)
-                    .objectFit(ImageFit.Cover)
-                    // 应用高斯模糊（API 12+：uiEffect.createFilter().blur(radius)）
-                    .compositingFilter(uiEffect.createFilter().blur(16))
-
-                  // 半透明蒙层 + 基本信息
-                  Column({ space: 4 }) {
-                    Text(cam.name)
-                      .fontSize(16)
-                      .fontWeight(FontWeight.Medium)
-                      .fontColor('#FFFFFF')
-                    Text(`${cam.location} · ${cam.resolution}`)
-                      .fontSize(12)
-                      .fontColor('#FFFFFFCC')
-                    Text(cam.status === 'online' ? '在线' : '离线')
-                      .fontSize(12)
-                      .fontColor(cam.status === 'online' ? '#9BE39B' : '#DDDDDD')
-                  }
-                  .padding(12)
-                  .width('100%')
-                  .height(120)
-                  .borderRadius(8)
-                  .justifyContent(FlexAlign.Center)
-                  .alignItems(HorizontalAlign.Center)
-                  .backgroundColor('#00000033')
-                }
-                .width('100%')
-                .height(120)
-                .borderRadius(8)
-                .clip(true)
-              } else {
-                // 未提取到首帧或失败：回退到轻量文字卡
-                Column() {
-                  Text(cam.name)
-                    .fontSize(16)
-                    .fontWeight(FontWeight.Medium)
-                    .fontColor('#333333')
-                  Text(`${cam.location} · ${cam.resolution}`)
-                    .fontSize(12)
-                    .fontColor('#666666')
-                  Text(cam.status === 'online' ? '在线' : '离线')
-                    .fontSize(12)
-                    .fontColor(cam.status === 'online' ? '#34C759' : '#999999')
-                }
-                .width('100%')
-                .height(120)
-                .borderRadius(8)
-                .backgroundColor('#F0F0F0')
-                .justifyContent(FlexAlign.Center)
-                .alignItems(HorizontalAlign.Center)
+              Column() {
+                Text(cam.name)
+                  .fontSize(16)
+                  .fontWeight(FontWeight.Medium)
+                  .fontColor('#333333')
+                Text(`${cam.location} · ${cam.resolution}`)
+                  .fontSize(12)
+                  .fontColor('#666666')
+                Text(cam.status === 'online' ? '在线' : '离线')
+                  .fontSize(12)
+                  .fontColor(cam.status === 'online' ? '#34C759' : '#999999')
               }
+              .width('100%')
+              .height(120)
+              .borderRadius(8)
+              .backgroundColor('#F0F0F0')
+              .justifyContent(FlexAlign.Center)
+              .alignItems(HorizontalAlign.Center)
             }
 
             Row({ space: 12 }) {
