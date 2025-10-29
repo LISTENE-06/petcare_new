@@ -74,6 +74,9 @@ export class MainViewModel {
         this.appState.apiBaseUrl = baseUrl;
         await this.persistBaseUrl();
       }
+
+      // 先保存记住密码标记与用户名（不保存密码），确保即使登录失败也能预填用户名
+      await this.persistLoginPrefs(username, '', rememberPassword);
       
       // 执行登录
       const tokens: TokenPair = await this.api.login(username, password);
@@ -85,7 +88,7 @@ export class MainViewModel {
       // 持久化会话
       await this.persistSession(tokens, username);
       
-      // 记住密码偏好（仅在登录成功后更新）
+      // 登录成功后再保存密码（仅在记住密码开启时）
       await this.persistLoginPrefs(username, password, rememberPassword);
 
       // 加载数据
@@ -111,12 +114,14 @@ export class MainViewModel {
       const store = await this.getPreferenceStore();
       if (!store) return;
       await store.put(PREFERENCE_CONSTANTS.KEYS.REMEMBER_PASSWORD, remember);
-      if (remember) {
+      // 始终写入用户名以便登录页预填（即使登录失败）
+      await store.put(PREFERENCE_CONSTANTS.KEYS.USERNAME, username);
+      // 仅在记住密码开启且提供了非空密码时保存密码
+      if (remember && password && password.length > 0) {
         await store.put(PREFERENCE_CONSTANTS.KEYS.PASSWORD, password);
-      } else {
+      } else if (!remember) {
         await store.delete(PREFERENCE_CONSTANTS.KEYS.PASSWORD);
       }
-      // 用户名持久化由 persistSession 处理，此处不重复写入
       await store.flush();
     } catch (error) {
       console.error('保存登录偏好失败:', error);
@@ -508,9 +513,14 @@ export class MainViewModel {
     try {
       const store = await this.getPreferenceStore();
       if (store) {
+        // 根据记住密码标记决定是否保留用户名
+        const rememberValue = await store.get(PREFERENCE_CONSTANTS.KEYS.REMEMBER_PASSWORD, false);
+        const remember = Boolean(rememberValue);
         await store.delete(PREFERENCE_CONSTANTS.KEYS.ACCESS_TOKEN);
         await store.delete(PREFERENCE_CONSTANTS.KEYS.REFRESH_TOKEN);
-        await store.delete(PREFERENCE_CONSTANTS.KEYS.USERNAME);
+        if (!remember) {
+          await store.delete(PREFERENCE_CONSTANTS.KEYS.USERNAME);
+        }
         await store.delete(PREFERENCE_CONSTANTS.KEYS.EXPIRES_IN);
         await store.flush();
       }
