@@ -41,6 +41,12 @@ export struct DashboardView {
     return 'https://www.w3schools.com/html/mov_bbb.mp4';
   }
 
+  // 封面资源（当前占位：背景图）。
+  // 后续可切换为构建期生成的“首帧高斯模糊”资源，如 app.media.video_cover_blur
+  private getCoverResource(): Resource {
+    return $r('app.media.video_cover_blur');
+  }
+
   build() {
     Column({ space: 16 }) {
       // 概览卡片
@@ -182,24 +188,17 @@ export struct DashboardView {
                   console.error('Video 播放错误：可能为解码失败或资源不可用');
                 })
             } else {
-              Column() {
-                Text(cam.name)
-                  .fontSize(16)
-                  .fontWeight(FontWeight.Medium)
-                  .fontColor('#333333')
-                Text(`${cam.location} · ${cam.resolution}`)
-                  .fontSize(12)
-                  .fontColor('#666666')
-                Text(cam.status === 'online' ? '在线' : '离线')
-                  .fontSize(12)
-                  .fontColor(cam.status === 'online' ? '#34C759' : '#999999')
+              // 非播放态：显示封面图（暂用现有资源占位）。
+              // 后续可替换为构建期生成的“首帧高斯模糊”图片资源。
+              Stack() {
+                Image(this.getCoverResource())
+                  .width('100%')
+                  .height(120)
+                  .borderRadius(8)
+                  .objectFit(ImageFit.Cover)
               }
               .width('100%')
               .height(120)
-              .borderRadius(8)
-              .backgroundColor('#F0F0F0')
-              .justifyContent(FlexAlign.Center)
-              .alignItems(HorizontalAlign.Center)
             }
 
             Row({ space: 12 }) {
