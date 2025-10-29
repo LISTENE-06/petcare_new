@@ -105,7 +105,7 @@ export struct FeedingView {
   @Builder
   PlanListCard() {
     Column({ space: 12 }) {
-      Text('计划模拟')
+      Text('计划安排')
         .fontSize(18)
         .fontWeight(FontWeight.Bold)
         .fontColor('#333333')
@@ -127,7 +127,7 @@ export struct FeedingView {
             .alignItems(HorizontalAlign.Start)
             .layoutWeight(1)
 
-            Button('模拟')
+            Button('确定')
               .fontSize(14)
               .fontColor('#FFFFFF')
               .backgroundColor(plan.enabled ? '#007AFF' : '#CCCCCC')
@@ -180,7 +180,7 @@ export struct FeedingView {
   @Builder
   SimulationResultCard() {
     Column({ space: 12 }) {
-      Text('模拟结果')
+      Text('执行结果')
         .fontSize(18)
         .fontWeight(FontWeight.Bold)
         .fontColor('#333333')

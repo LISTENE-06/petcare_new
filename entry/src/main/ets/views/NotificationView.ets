@@ -155,7 +155,7 @@ export struct NotificationView {
         .alignSelf(ItemAlign.Start)
 
       this.OperationCard('手动喂食', '设备 #001', '刚刚')
-      this.OperationCard('计划模拟', '计划 A', '5分钟前')
+      this.OperationCard('计划安排', '计划 A', '5分钟前')
       this.OperationCard('数据刷新', '全部数据', '10分钟前')
       this.OperationCard('用户登录', '系统', '30分钟前')
     }

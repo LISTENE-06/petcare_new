@@ -229,12 +229,12 @@ export class MainViewModel {
     try {
       const slots = await this.api.simulatePlan(planId);
       this.appState.simulatedSlots = slots;
-      this.appState.statusMessage = '模拟完成';
+      this.appState.statusMessage = '执行完成';
       return true;
       
     } catch (error) {
-      console.error('模拟失败:', error);
-      this.appState.statusMessage = `模拟失败: ${error}`;
+      console.error('执行失败:', error);
+      this.appState.statusMessage = `执行失败: ${error}`;
       return false;
     } finally {
       this.appState.simulatingPlanId = -1;

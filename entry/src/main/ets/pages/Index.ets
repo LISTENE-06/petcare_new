@@ -11,9 +11,9 @@ import { AppState } from '../models/AppState';
 @Entry
 @Component
 struct Index {
-  @State private viewModel: MainViewModel = new MainViewModel();
+  @State viewModel: MainViewModel = new MainViewModel();
   @State private topInset: number = 0;
-  @State private appState: AppState = this.viewModel.appState;
+  @State appState: AppState = this.viewModel.appState;
 
   async aboutToAppear(): Promise<void> {
     const inset: number = GlobalContext.getAvoidInset();
