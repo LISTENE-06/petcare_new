@@ -9,7 +9,7 @@
    ```
 3. 启动服务
    ```bash
-   uvicorn app.main:app --reload
+   uvicorn app.main:app --reload --host 0.0.0.0
    ```
    - 默认监听 `http://127.0.0.1:8000`
    - 首次启动会初始化 SQLite 数据库，并写入演示账号：邮箱 `demo@petcare.test`，密码 `ChangeMe!123`
