@@ -28,6 +28,11 @@ export struct DashboardView {
   // ArkTS 要求 @State 指定默认值，使用 -1 表示未播放
   @State playingCameraId: number = -1;
 
+  // 返回监控视频的 Mock 资源（从 rawfile 目录）
+  private getMockVideoSrc(): Resource {
+    return $rawfile('mock.mov');
+  }
+
   build() {
     Column({ space: 16 }) {
       // 概览卡片
@@ -187,6 +192,15 @@ export struct DashboardView {
             .width('100%')
 
             if (this.playingCameraId === cam.id) {
+              // 使用 rawfile 资源作为视频来源
+              Video({ src: this.getMockVideoSrc() })
+                .width('100%')
+                .height(200)
+                .borderRadius(8)
+                .autoPlay(true)
+                .controls(true)
+                .muted(true)
+                .loop(true)
               Text('播放中（Mock）')
                 .fontSize(12)
                 .fontColor('#007AFF')
