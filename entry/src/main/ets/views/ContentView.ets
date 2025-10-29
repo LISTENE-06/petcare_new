@@ -37,7 +37,7 @@ export struct ContentView {
       .width('100%')
     }
     .width('100%')
-    .backgroundColor('#F5F5F5')
+    
   }
 
   @Builder

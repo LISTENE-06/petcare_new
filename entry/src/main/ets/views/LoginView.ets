@@ -43,7 +43,6 @@ export struct LoginView {
         TextInput({ placeholder: '请输入服务器地址', text: this.baseUrl })
           .height(48)
           .borderRadius(8)
-          .backgroundColor('#F5F5F5')
           .padding({ left: 16, right: 16 })
           .onChange((value: string) => {
             this.baseUrl = value;
@@ -62,7 +61,6 @@ export struct LoginView {
         TextInput({ placeholder: '请输入用户名', text: this.username })
           .height(48)
           .borderRadius(8)
-          .backgroundColor('#F5F5F5')
           .padding({ left: 16, right: 16 })
           .onChange((value: string) => {
             this.username = value;
@@ -82,7 +80,6 @@ export struct LoginView {
           .type(InputType.Password)
           .height(48)
           .borderRadius(8)
-          .backgroundColor('#F5F5F5')
           .padding({ left: 16, right: 16 })
           .onChange((value: string) => {
             this.password = value;

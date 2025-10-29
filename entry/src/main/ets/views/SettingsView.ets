@@ -29,7 +29,7 @@ export struct SettingsView {
     }
     .width('100%')
     .padding(16)
-    .backgroundColor('#F5F5F5')
+    
   }
 
   @Builder
