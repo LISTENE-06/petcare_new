@@ -152,6 +152,8 @@ export interface PreferenceKeys {
   USERNAME: string;
   BASE_URL: string;
   EXPIRES_IN: string;
+  PASSWORD: string;
+  REMEMBER_PASSWORD: string;
 }
 
 /**
@@ -184,6 +186,8 @@ export const PREFERENCE_CONSTANTS: PreferenceConstants = {
     REFRESH_TOKEN: 'refreshToken',
     USERNAME: 'username',
     BASE_URL: 'baseUrl',
-    EXPIRES_IN: 'expiresIn'
+    EXPIRES_IN: 'expiresIn',
+    PASSWORD: 'savedPassword',
+    REMEMBER_PASSWORD: 'rememberPassword'
   }
 };

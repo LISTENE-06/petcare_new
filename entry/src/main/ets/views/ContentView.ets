@@ -47,7 +47,7 @@ export struct ContentView {
     } else if (this.appState.activeView === VIEW_CONSTANTS.FEEDING) {
       FeedingView({ viewModel: $viewModel })
     } else if (this.appState.activeView === VIEW_CONSTANTS.HEALTH || this.appState.activeView === VIEW_CONSTANTS.PETS) {
-      PetsHealthView({ viewModel: $viewModel })
+      PetsHealthView({ viewModel: $viewModel, appState: $appState })
     } else if (this.appState.activeView === VIEW_CONSTANTS.NOTIFICATIONS) {
       NotificationView({ viewModel: $viewModel })
     } else if (this.appState.activeView === VIEW_CONSTANTS.SETTINGS) {

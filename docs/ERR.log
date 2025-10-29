@@ -1,33 +1,22 @@
-﻿10-27 18:16:21.919   16418-16418   C02805/InputKeyFlow             com.seimo...lication  I     [][OnPointerEvent:210] ac: down: 2544
-10-27 18:16:21.919   16418-16418   C02805/InputKeyFlow             com.seimo...lication  I     [P:D:2544][OnPointerEvent:646] id:2544 recv
-10-27 18:16:21.919   16418-16418   C04213/InputKeyFlow             com.seimo...lication  I     [] HandleInputEvent(88): eid:54,InputId:2544,wid:45,ac:2
-10-27 18:16:21.919   16418-16418   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] InputTracking id:2544, fingerId:0, type=0, inject=0, isPrivacyMode=0
-10-27 18:16:21.919   16418-16418   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] InputTracking id:2544, touch test hitted node info: fingerId: 0{ tag: Refresh, depth: 7 };{ tag: Scroll, depth: 8 };{ tag: Scroll, depth: 15 };{ tag: Button, depth: 23 };
-10-27 18:16:21.919   16418-16418   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] InputTracking id:2544, touch test hitted recognizer type info: recognizer type ClickRecognizer node info: { tag: Scroll }; { tag: Scroll }; { tag: Button };recognizer type PanRecognizer node info: { tag: Scroll }; { tag: Scroll }; { tag: Refresh };
-10-27 18:16:21.920   16418-16418   C03945/AceStateStyle            com.seimo...lication  I     [(100000:100000:scope)] Handle TouchDown event node: Button
-10-27 18:16:21.920   16418-16418   C0394b/AceScrollBar             com.seimo...lication  I     [(100000:100000:scope)] inner scrollBar touch down, panDirection: 0
-10-27 18:16:21.920   16418-16418   C03919/AceInputTracking         com.seimo...lication  I     [(100000:100000:scope)] Consumed new event id=2544 in ace_container, lastEventInfo: id:2538
-10-27 18:16:21.920   16418-16418   C04213/InputKeyFlow             com.seimo...lication  I     [] ConsumePointerEventInner(1049): InputId:2544,wid:45,pointId:0,srcType:2,rect:[0,0,1260,2720],notify:1
-10-27 18:16:21.921   16418-21723   C01719/ffrt                     com.seimo...lication  W     36:FFRTQosApplyForOther:249 tid 21723, Interrupted system call, ret:-1, eno:4
-10-27 18:16:21.925   16418-21724   C01719/ffrt                     com.seimo...lication  W     37:FFRTQosApplyForOther:249 tid 21724, Interrupted system call, ret:-1, eno:4
-10-27 18:16:21.938   16418-21725   C01719/ffrt                     com.seimo...lication  W     38:FFRTQosApplyForOther:249 tid 21725, Interrupted system call, ret:-1, eno:4
-10-27 18:16:22.011   16418-16418   C02805/InputKeyFlow             com.seimo...lication  I     [][OnPointerEvent:210] ac: up: 2545
-10-27 18:16:22.011   16418-16418   C02805/InputKeyFlow             com.seimo...lication  I     [P:U:2545][OnPointerEvent:646] id:2545 recv
-10-27 18:16:22.011   16418-16418   C04213/InputKeyFlow             com.seimo...lication  I     [] HandleInputEvent(88): eid:55,InputId:2545,wid:45,ac:4
-10-27 18:16:22.011   16418-16418   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] InputTracking id:2545, fingerId:0, type=1, inject=0, isPrivacyMode=0
-10-27 18:16:22.012   16418-16418   C03945/AceStateStyle            com.seimo...lication  I     [(100000:100000:scope)] Handle TouchUp or Cancel event node: Button
-10-27 18:16:22.012   16418-16418   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-27 18:16:22.012   16418-16418   C0390b/AceScrollable            com.seimo...lication  I     [(100000:100000:scope)] Scrollable GestureJudge:0, 0
-10-27 18:16:22.012   16418-16418   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click gesture judge reject
-10-27 18:16:22.012   16418-16418   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-27 18:16:22.012   16418-16418   C0390b/AceScrollable            com.seimo...lication  I     [(100000:100000:scope)] Scrollable GestureJudge:0, 0
-10-27 18:16:22.012   16418-16418   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click gesture judge reject
-10-27 18:16:22.012   16418-16418   C0391e/AceGesture               com.seimo...lication  I     [(100000:100000:scope)] Click try accept
-10-27 18:16:22.012   16418-16418   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] Click accepted, tag: Button
-10-27 18:16:22.012   16418-16418   C03951/InputKeyFlow             com.seimo...lication  I     [(100000:100000:scope)] id: 0, log: {types: Click, tag: Scroll, prcd: Down, state: READY, extraInfo: ETF: 0 CFP: 0, prcd: Up, state: FAIL, extraInfo: ETF: 0 CFP: 0}{types: Click, tag: Scroll, prcd: Down, state: READY, extraInfo: ETF: 0 CFP: 0, prcd: Up, state: FAIL, extraInfo: ETF: 0 CFP: 0}{types: Click, tag: Button, prcd: Down, state: READY, extraInfo: ETF: 0 CFP: 0, prcd: Up, state: SUCCEED, extraInfo: ETF: 0 CFP: 0}{types: Pan, tag: Scroll, prcd: Down, state: DETECTING, prcd: Up, state: FAIL, extraInfo: currentFingers: 1 fingers: 1}{types: Pan, tag: Scroll, prcd: Down, state: DETECTING, prcd: Up, state: FAIL, extraInfo: currentFingers: 1 fingers: 1}{types: Pan, tag: Refresh, prcd: Down, state: DETECTING, prcd: Up, state: FAIL, extraInfo: currentFingers: 1 fingers: 1}
-10-27 18:16:22.013   16418-16418   C03919/AceInputTracking         com.seimo...lication  I     [(100000:100000:scope)] Consumed new event id=2545 in ace_container, lastEventInfo: id:2538
-10-27 18:16:22.013   16418-16418   C04213/InputKeyFlow             com.seimo...lication  I     [] ConsumePointerEventInner(1049): InputId:2545,wid:45,pointId:0,srcType:2,rect:[0,0,1260,2720],notify:1
-10-27 18:16:22.038   16418-21036   C01406/OHOS::RS                 com.seimo...lication  I     Post messageId:17, cmdCount:1, instanceId:100000
-10-27 18:16:22.038   16418-16418   C01406/OHOS::RS                 com.seimo...lication  I     Process messageId:17, cmdCount:1, instanceId:100000
-10-27 18:16:22.123   16418-21036   C01406/OHOS::RS                 com.seimo...lication  I     Post messageId:18, cmdCount:1, instanceId:100000
-10-27 18:16:22.123   16418-16418   C01406/OHOS::RS                 com.seimo...lication  I     Process messageId:18, cmdCount:1, instanceId:100000
+﻿> hvigor ERROR: Failed :entry:default@CompileArkTS... 
+> hvigor ERROR: ArkTS Compiler Error
+1 WARN: ArkTS:WARN: For details about ArkTS syntax errors, see FAQs
+2 WARN: ArkTS:WARN File: D:/OHOS/PetCare/entry/src/main/ets/viewmodels/MainViewModel.ets:404:9
+ 'getContext' has been deprecated.
+
+1 ERROR: 10605040 ArkTS Compiler Error
+Error Message: Object literals cannot be used as type declarations (arkts-no-obj-literals-as-types) At File: D:/OHOS/PetCare/entry/src/main/ets/viewmodels/MainViewModel.ets:121:41
+
+
+2 ERROR: 10605038 ArkTS Compiler Error
+Error Message: Object literal must correspond to some explicitly declared class or interface (arkts-no-untyped-obj-literals) At File: D:/OHOS/PetCare/entry/src/main/ets/viewmodels/MainViewModel.ets:122:20
+
+
+3 ERROR: 10505001 ArkTS Compiler Error
+Error Message: Argument of type 'HorizontalAlign' is not assignable to parameter of type 'VerticalAlign'. At File: D:/OHOS/PetCare/entry/src/main/ets/views/LoginView.ets:105:19
+
+
+COMPILE RESULT:FAIL {ERROR:4 WARN:2}
+> hvigor ERROR: BUILD FAILED in 2 s 704 ms 
+
+Process finished with exit code -1

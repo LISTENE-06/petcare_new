@@ -9,9 +9,19 @@ export struct LoginView {
   @State private username: string = '';
   @State private password: string = '';
   @State private baseUrl: string = '';
+  @State private rememberPassword: boolean = false;
 
-  aboutToAppear() {
-    this.baseUrl = this.viewModel.appState.apiBaseUrl;
+  async aboutToAppear() {
+    // 预填服务器地址与已保存的登录信息
+    const saved = await this.viewModel.getSavedLogin();
+    this.baseUrl = saved.baseUrl || this.viewModel.appState.apiBaseUrl;
+    if (saved.username) this.username = saved.username;
+    if (saved.rememberPassword && saved.password) {
+      this.password = saved.password;
+      this.rememberPassword = true;
+    } else {
+      this.rememberPassword = false;
+    }
   }
 
   build() {
@@ -81,6 +91,20 @@ export struct LoginView {
       .width('100%')
       .alignItems(HorizontalAlign.Start)
 
+      // 记住密码选项
+      Row({ space: 8 }) {
+        Checkbox()
+          .select(this.rememberPassword)
+          .onChange((selected: boolean) => {
+            this.rememberPassword = selected;
+          })
+        Text('记住密码')
+          .fontSize(14)
+          .fontColor('#666666')
+      }
+      .alignItems(VerticalAlign.Center)
+      .width('100%')
+
       // 登录按钮
       Button('登录')
         .width('100%')
@@ -139,7 +163,8 @@ export struct LoginView {
     await this.viewModel.handleLogin(
       this.username.trim(),
       this.password.trim(),
-      this.baseUrl.trim()
+      this.baseUrl.trim(),
+      this.rememberPassword
     );
   }
 }

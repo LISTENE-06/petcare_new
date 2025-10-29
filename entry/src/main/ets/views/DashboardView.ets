@@ -2,6 +2,16 @@ import { MainViewModel } from '../viewmodels/MainViewModel';
 import { UIHelpers } from '../models/UIHelpers';
 import { DeviceSummary, FeedingPlanSummary, AlertItem } from '../common/api/ApiTypes';
 
+// 本地视频监控 Mock 类型（ArkTS 需使用显式 interface）
+interface CameraMock {
+  id: number;
+  name: string;
+  location: string;
+  status: 'online' | 'offline';
+  resolution: string;
+  lastActive: string;
+}
+
 /**
  * 仪表盘视图组件
  */
@@ -9,12 +19,21 @@ import { DeviceSummary, FeedingPlanSummary, AlertItem } from '../common/api/ApiT
 export struct DashboardView {
   @Link viewModel: MainViewModel;
 
+  // 视频监控 mock 数据与当前播放状态
+  @State cameras: CameraMock[] = [
+    { id: 1, name: '厨房摄像头', location: '厨房', status: 'online', resolution: '1080p', lastActive: '今天 10:02' } as CameraMock
+  ];
+  // ArkTS 要求 @State 指定默认值，使用 -1 表示未播放
+  @State playingCameraId: number = -1;
+
   build() {
     Column({ space: 16 }) {
       // 概览卡片
       this.SummaryCard()
       // 设备状态卡片
       this.DeviceStatusCard()
+      // 视频监控卡片（Mock）
+      this.VideoMonitorCard()
       
       // 计划状态卡片
       this.PlanStatusCard()
@@ -93,6 +112,95 @@ export struct DashboardView {
         .layoutWeight(1)
       }
       .width('100%')
+    }
+    .width('100%')
+    .padding(16)
+    .backgroundColor('#FFFFFF')
+    .borderRadius(12)
+    .shadow({
+      radius: 4,
+      color: '#00000010',
+      offsetX: 0,
+      offsetY: 2
+    })
+  }
+
+  @Builder
+  VideoMonitorCard() {
+    Column({ space: 12 }) {
+      Row() {
+        Text('视频监控')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#333333')
+        
+        Blank()
+        
+        Text(`在线: ${this.cameras.filter(c => c.status === 'online').length}`)
+          .fontSize(14)
+          .fontColor('#34C759')
+      }
+      .width('100%')
+
+      if (this.cameras.length > 0) {
+        ForEach(this.cameras, (cam: CameraMock) => {
+          Column({ space: 8 }) {
+            // 预览区域（Mock）
+            Column() {
+              Text(cam.name)
+                .fontSize(16)
+                .fontWeight(FontWeight.Medium)
+                .fontColor('#333333')
+              Text(`${cam.location} · ${cam.resolution}`)
+                .fontSize(12)
+                .fontColor('#666666')
+              Text(cam.status === 'online' ? '在线' : '离线')
+                .fontSize(12)
+                .fontColor(cam.status === 'online' ? '#34C759' : '#999999')
+            }
+            .width('100%')
+            .height(120)
+            .borderRadius(8)
+            .backgroundColor('#F0F0F0')
+            .justifyContent(FlexAlign.Center)
+            .alignItems(HorizontalAlign.Center)
+
+            Row({ space: 12 }) {
+              Text(`最近活动: ${cam.lastActive}`)
+                .fontSize(12)
+                .fontColor('#666666')
+                .layoutWeight(1)
+              
+              Button(this.playingCameraId === cam.id ? '停止' : '播放')
+                .fontSize(14)
+                .fontColor('#FFFFFF')
+                .backgroundColor(this.playingCameraId === cam.id ? '#FF3B30' : '#007AFF')
+                .borderRadius(8)
+                .padding({ left: 16, right: 16, top: 8, bottom: 8 })
+                .enabled(cam.status === 'online')
+                .onClick(() => {
+                  this.playingCameraId = this.playingCameraId === cam.id ? -1 : cam.id;
+                })
+            }
+            .width('100%')
+
+            if (this.playingCameraId === cam.id) {
+              Text('播放中（Mock）')
+                .fontSize(12)
+                .fontColor('#007AFF')
+            }
+          }
+          .width('100%')
+          .padding({ left: 8, right: 8, top: 8, bottom: 8 })
+        })
+      } else {
+        Text('暂无摄像头数据')
+          .fontSize(14)
+          .fontColor('#999999')
+          .textAlign(TextAlign.Center)
+          .width('100%')
+          .padding(20)
+      }
     }
     .width('100%')
     .padding(16)

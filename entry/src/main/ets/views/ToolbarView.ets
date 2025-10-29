@@ -30,7 +30,7 @@ export struct ToolbarView {
     .width('100%')
     .height(56)
     .padding({ left: 16, right: 16 })
-    .backgroundColor('#FFFFFF')
+    .backgroundColor(Color.Transparent)
     .shadow({
       radius: 4,
       color: '#00000010',
@@ -55,9 +55,9 @@ export struct NavigationView {
       })
     }
     .width('100%')
-    .height(60)
-    .padding({ left: 8, right: 8 })
-    .backgroundColor('#FFFFFF')
+    .height(76)
+    .padding({ left: 8, right: 8, bottom: 8 })
+    .backgroundColor(Color.Transparent)
     .justifyContent(FlexAlign.SpaceEvenly)
     .shadow({
       radius: 4,
@@ -80,7 +80,7 @@ export struct NavigationView {
         .fontColor(this.isActiveView(viewId) ? '#007AFF' : '#999999')
     }
     .width(60)
-    .height(48)
+    .height(56)
     .justifyContent(FlexAlign.Center)
     .onClick(() => {
       this.viewModel.switchView(viewId);

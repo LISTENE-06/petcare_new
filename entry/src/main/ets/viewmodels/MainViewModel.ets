@@ -4,6 +4,14 @@ import { AppState, PREFERENCE_CONSTANTS, VIEW_CONSTANTS } from '../models/AppSta
 import { GlobalContext } from '../common/utils/GlobalContext';
 import preferences from '@ohos.data.preferences';
 
+// 显式声明登录信息接口，避免 ArkTS 对对象字面量类型的限制
+interface SavedLoginInfo {
+  username: string;
+  password: string;
+  rememberPassword: boolean;
+  baseUrl: string;
+}
+
 /**
  * 主视图模型 - 管理应用的核心业务逻辑和状态
  */
@@ -51,7 +59,7 @@ export class MainViewModel {
   /**
    * 处理登录
    */
-  async handleLogin(username: string, password: string, baseUrl: string): Promise<boolean> {
+  async handleLogin(username: string, password: string, baseUrl: string, rememberPassword: boolean = false): Promise<boolean> {
     if (this.appState.isLoading) {
       return false;
     }
@@ -77,6 +85,9 @@ export class MainViewModel {
       // 持久化会话
       await this.persistSession(tokens, username);
       
+      // 记住密码偏好（仅在登录成功后更新）
+      await this.persistLoginPrefs(username, password, rememberPassword);
+
       // 加载数据
       await this.loadAllData();
       
@@ -90,6 +101,48 @@ export class MainViewModel {
     } finally {
       this.appState.isLoading = false;
     }
+  }
+
+  /**
+   * 持久化登录偏好（用户名已在会话中保存，密码与记住标记在此保存）
+   */
+  private async persistLoginPrefs(username: string, password: string, remember: boolean): Promise<void> {
+    try {
+      const store = await this.getPreferenceStore();
+      if (!store) return;
+      await store.put(PREFERENCE_CONSTANTS.KEYS.REMEMBER_PASSWORD, remember);
+      if (remember) {
+        await store.put(PREFERENCE_CONSTANTS.KEYS.PASSWORD, password);
+      } else {
+        await store.delete(PREFERENCE_CONSTANTS.KEYS.PASSWORD);
+      }
+      // 用户名持久化由 persistSession 处理，此处不重复写入
+      await store.flush();
+    } catch (error) {
+      console.error('保存登录偏好失败:', error);
+    }
+  }
+
+  /**
+   * 读取已保存的登录信息用于登录页预填
+   */
+  public async getSavedLogin(): Promise<SavedLoginInfo> {
+    const result: SavedLoginInfo = { username: '', password: '', rememberPassword: false, baseUrl: '' };
+    try {
+      const store = await this.getPreferenceStore();
+      if (!store) return result;
+      const usernameValue = await store.get(PREFERENCE_CONSTANTS.KEYS.USERNAME, '');
+      const passwordValue = await store.get(PREFERENCE_CONSTANTS.KEYS.PASSWORD, '');
+      const rememberValue = await store.get(PREFERENCE_CONSTANTS.KEYS.REMEMBER_PASSWORD, false);
+      const baseUrlValue = await store.get(PREFERENCE_CONSTANTS.KEYS.BASE_URL, '');
+      result.username = (usernameValue as string) || '';
+      result.password = (passwordValue as string) || '';
+      result.rememberPassword = Boolean(rememberValue);
+      result.baseUrl = (baseUrlValue as string) || '';
+    } catch (error) {
+      console.error('读取登录偏好失败:', error);
+    }
+    return result;
   }
   
   /**
@@ -355,8 +408,13 @@ export class MainViewModel {
     }
     
     try {
+      const ctx = GlobalContext.getContext();
+      if (!ctx) {
+        console.error('获取偏好设置存储失败: 应用上下文未初始化');
+        return undefined;
+      }
       this.preferenceStore = await preferences.getPreferences(
-        getContext(this),
+        ctx,
         PREFERENCE_CONSTANTS.FILE
       );
       return this.preferenceStore;

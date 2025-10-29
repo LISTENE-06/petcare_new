@@ -64,7 +64,7 @@ struct Index {
                   .margin({ top: 8 });
               }
             }
-            .padding({ left: 16, right: 16, top: 16, bottom: 24 + 60 });
+            .padding({ left: 16, right: 16, top: 16, bottom: 24 + 76 });
           }
           .scrollBar(BarState.Off)
         }
