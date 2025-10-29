@@ -1,4 +1,5 @@
 import { MainViewModel } from '../viewmodels/MainViewModel';
+import { AppState } from '../models/AppState';
 import { UIHelpers } from '../models/UIHelpers';
 import { DeviceSummary, FeedingPlanSummary, AlertItem } from '../common/api/ApiTypes';
 
@@ -18,6 +19,7 @@ interface CameraMock {
 @Component
 export struct DashboardView {
   @Link viewModel: MainViewModel;
+  @Link appState: AppState;
 
   // 视频监控 mock 数据与当前播放状态
   @State cameras: CameraMock[] = [
@@ -53,14 +55,14 @@ export struct DashboardView {
   SummaryCard() {
     Column({ space: 8 }) {
       Row() {
-        Text(this.viewModel.appState.householdName || '我的家庭')
+        Text(this.appState.householdName || '我的家庭')
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .fontColor('#333333')
 
         Blank()
 
-        Text(this.viewModel.appState.lastSync ? `最后同步 ${this.viewModel.appState.lastSync}` : '')
+        Text(this.appState.lastSync ? `最后同步 ${this.appState.lastSync}` : '')
           .fontSize(12)
           .fontColor('#999999')
       }
@@ -71,7 +73,7 @@ export struct DashboardView {
           Text('在线设备')
             .fontSize(12)
             .fontColor('#666666')
-          Text(String(this.viewModel.appState.dashboardStats?.onlineDevices ?? this.viewModel.appState.getOnlineDeviceCount()))
+          Text(String(this.appState.dashboardStats?.onlineDevices ?? this.appState.getOnlineDeviceCount()))
             .fontSize(20)
             .fontWeight(FontWeight.Medium)
             .fontColor('#34C759')
@@ -82,7 +84,7 @@ export struct DashboardView {
           Text('启用计划')
             .fontSize(12)
             .fontColor('#666666')
-          Text(String(this.viewModel.appState.dashboardStats?.enabledPlans ?? this.viewModel.appState.getEnabledPlanCount()))
+          Text(String(this.appState.dashboardStats?.enabledPlans ?? this.appState.getEnabledPlanCount()))
             .fontSize(20)
             .fontWeight(FontWeight.Medium)
             .fontColor('#007AFF')
@@ -93,7 +95,7 @@ export struct DashboardView {
           Text('今日投喂')
             .fontSize(12)
             .fontColor('#666666')
-          Text(`${this.viewModel.appState.dashboardStats?.todayFedGrams ?? 0} g`)
+          Text(`${this.appState.dashboardStats?.todayFedGrams ?? 0} g`)
             .fontSize(20)
             .fontWeight(FontWeight.Medium)
             .fontColor('#333333')
@@ -104,7 +106,7 @@ export struct DashboardView {
           Text('下次喂食')
             .fontSize(12)
             .fontColor('#666666')
-          Text(this.viewModel.appState.dashboardStats?.nextFeedingTime ?? '-')
+          Text(this.appState.dashboardStats?.nextFeedingTime ?? '-')
             .fontSize(20)
             .fontWeight(FontWeight.Medium)
             .fontColor('#333333')
@@ -225,14 +227,14 @@ export struct DashboardView {
         
         Blank()
         
-        Text(`在线: ${this.viewModel.appState.getOnlineDeviceCount()}`)
+        Text(`在线: ${this.appState.getOnlineDeviceCount()}`)
           .fontSize(14)
           .fontColor('#34C759')
       }
       .width('100%')
 
-      if (this.viewModel.appState.devices.length > 0) {
-        ForEach(this.viewModel.appState.devices.slice(0, 3), (device: DeviceSummary) => {
+      if (this.appState.devices.length > 0) {
+        ForEach(this.appState.devices.slice(0, 3), (device: DeviceSummary) => {
           Row({ space: 12 }) {
             Circle({ width: 8, height: 8 })
               .fill(device.status === 'online' ? '#34C759' : '#FF3B30')
@@ -287,8 +289,8 @@ export struct DashboardView {
       }
       .width('100%')
 
-      if (this.viewModel.appState.plans.length > 0) {
-        ForEach(this.viewModel.appState.plans.slice(0, 3), (plan: FeedingPlanSummary) => {
+      if (this.appState.plans.length > 0) {
+        ForEach(this.appState.plans.slice(0, 3), (plan: FeedingPlanSummary) => {
           Row({ space: 12 }) {
             Circle({ width: 8, height: 8 })
               .fill(plan.enabled ? '#007AFF' : '#CCCCCC')
@@ -337,16 +339,16 @@ export struct DashboardView {
         
         Blank()
         
-        if (this.viewModel.appState.alerts.length > 0) {
-          Text(`${this.viewModel.appState.alerts.length} 条`)
+        if (this.appState.alerts.length > 0) {
+          Text(`${this.appState.alerts.length} 条`)
             .fontSize(14)
             .fontColor('#FF3B30')
         }
       }
       .width('100%')
 
-      if (this.viewModel.appState.alerts.length > 0) {
-        ForEach(this.viewModel.appState.alerts.slice(0, 3), (alert: AlertItem) => {
+      if (this.appState.alerts.length > 0) {
+        ForEach(this.appState.alerts.slice(0, 3), (alert: AlertItem) => {
           Row({ space: 12 }) {
             Circle({ width: 8, height: 8 })
               .fill(UIHelpers.getToneByAlertLevel(alert.level).text)
@@ -406,7 +408,7 @@ export struct DashboardView {
           .backgroundColor('#007AFF')
           .borderRadius(8)
           .padding({ left: 16, right: 16, top: 8, bottom: 8 })
-          .enabled(!this.viewModel.appState.isRefreshing)
+          .enabled(!this.appState.isRefreshing)
           .onClick(() => {
             this.viewModel.handleRefresh();
           })
@@ -419,7 +421,7 @@ export struct DashboardView {
           .backgroundColor('#34C759')
           .borderRadius(8)
           .padding({ left: 16, right: 16, top: 8, bottom: 8 })
-          .enabled(this.viewModel.appState.devices.length > 0)
+          .enabled(this.appState.devices.length > 0)
           .onClick(() => {
             this.feedAllDevices();
           })

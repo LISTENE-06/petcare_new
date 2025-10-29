@@ -91,8 +91,13 @@ export class MainViewModel {
       // 登录成功后再保存密码（仅在记住密码开启时）
       await this.persistLoginPrefs(username, password, rememberPassword);
 
-      // 加载数据
+      // 加载数据（先请求到服务端数据）
       await this.loadAllData();
+
+      // 请求到数据后再切回仪表盘，依靠状态变更触发 UI 更新
+      this.switchView(VIEW_CONSTANTS.DASHBOARD);
+      // 不再调用 handleRefresh，避免重复请求数据
+      this.appState.statusMessage = '登录成功，仪表盘已更新';
       
       this.appState.statusMessage = '登录成功';
       return true;

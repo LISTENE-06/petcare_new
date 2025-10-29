@@ -43,7 +43,7 @@ export struct ContentView {
   @Builder
   renderCurrentView() {
     if (this.appState.activeView === VIEW_CONSTANTS.DASHBOARD) {
-      DashboardView({ viewModel: $viewModel })
+      DashboardView({ viewModel: $viewModel, appState: $appState })
     } else if (this.appState.activeView === VIEW_CONSTANTS.FEEDING) {
       FeedingView({ viewModel: $viewModel })
     } else if (this.appState.activeView === VIEW_CONSTANTS.HEALTH || this.appState.activeView === VIEW_CONSTANTS.PETS) {
@@ -53,7 +53,7 @@ export struct ContentView {
     } else if (this.appState.activeView === VIEW_CONSTANTS.SETTINGS) {
       SettingsView({ viewModel: $viewModel })
     } else {
-      DashboardView({ viewModel: $viewModel })
+      DashboardView({ viewModel: $viewModel, appState: $appState })
     }
   }
 
